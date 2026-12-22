@@ -614,127 +614,16 @@
   .image-lightbox-close:focus-visible{outline:3px solid #a5d8ff;outline-offset:3px}
   @media(max-width:600px){.image-lightbox{padding:60px 10px 15px}.image-lightbox-close{right:10px;top:10px}}
 
-  /* ---------- Login 2.0: experiência dark ---------- */
-  .login-auth{
-    --login-bg:#0b1118; --login-panel:#111c27; --login-panel-2:#172532;
-    --login-border:rgba(177,199,215,.15); --login-text:#edf4f8;
-    --login-muted:#9aabb9; --login-accent:#83b7a2;
-    min-height:100vh; padding:clamp(20px,4vw,56px);
-    background:
-      radial-gradient(ellipse at 15% 15%,rgba(66,111,99,.20),transparent 38%),
-      radial-gradient(ellipse at 85% 85%,rgba(48,91,119,.17),transparent 36%),
-      var(--login-bg);
-    color:var(--login-text);
-  }
-  .login-shell{
-    width:min(1080px,100%); margin:auto; display:grid;
-    grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);
-    gap:clamp(28px,5vw,72px); align-items:center;
-  }
-  .login-story{padding:clamp(4px,2vw,24px) 0;}
-  .login-eyebrow{
-    display:inline-flex; align-items:center; gap:9px; color:#a9cbbb;
-    font:600 11px/1.2 "JetBrains Mono",monospace; letter-spacing:.13em;
-    text-transform:uppercase; margin-bottom:26px;
-  }
-  .login-eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#83b7a2;box-shadow:0 0 16px #83b7a288;}
-  .login-title{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.055em;font-weight:700;margin:0 0 16px;max-width:620px;color:#f3f7fa;}
-  .login-subtitle{font-size:15px;line-height:1.7;color:#a8b8c5;max-width:510px;margin:0 0 34px;}
-  .login-release{
-    max-width:570px;border:1px solid var(--login-border);border-radius:18px;
-    background:linear-gradient(145deg,rgba(25,40,53,.92),rgba(16,27,38,.88));
-    padding:21px 22px;box-shadow:0 22px 70px rgba(0,0,0,.20);
-  }
-  .login-release-head{display:flex;jus<div class="auth login-auth" id="screen-login" hidden>
-  <div class="login-shell">
-    <section class="login-story" aria-labelledby="login-welcome">
-      <div class="login-eyebrow">Central de operações · Suporte Digital</div>
-      <h1 class="login-title" id="login-welcome">Tudo o que o suporte precisa. Em um só lugar.</h1>
-      <p class="login-subtitle">Conhecimento, contatos e ferramentas para tornar cada atendimento mais simples, rápido e consistente.</p>
-      <section class="login-release" aria-labelledby="login-release-title">
-        <div class="login-release-head">
-          <h2 id="login-release-title">O que há de novo</h2>
-          <span class="login-release-label">ATUALIZAÇÕES RECENTES</span>
-        </div>
-        <div class="login-release-list">
-          <article class="login-release-item">
-            <span class="login-release-icon" aria-hidden="true">▧</span>
-            <div>
-              <h3>Imagens de referência nas respostas</h3>
-              <p>As orientações podem contar com imagens para facilitar a compreensão dos procedimentos.</p>
-              <time class="login-release-date" datetime="2026-11-10">10 NOV 2026 · NOVO RECURSO</time>
-            </div>
-          </article>
-          <article class="login-release-item">
-            <span class="login-release-icon" aria-hidden="true">⌕</span>
-            <div>
-              <h3>Visualização ampliada de imagens</h3>
-              <p>Abra imagens de referência em uma visualização ampliada dentro do console.</p>
-              <time class="login-release-date" datetime="2026-11-10">10 NOV 2026 · MELHORIA</time>
-            </div>
-          </article>
-          <article class="login-release-item">
-            <span class="login-release-icon" aria-hidden="true">▤</span>
-            <div>
-              <h3>Ajustes na apresentação dos cards</h3>
-              <p>Correções de quebras de texto e sobreposição no cabeçalho dos cards.</p>
-              <time class="login-release-date" datetime="2026-11-10">10 NOV 2026 · CORREÇÃO</time>
-            </div>
-          </article>
-        </div>
-        <p class="login-release-foot">As novidades exibidas aqui correspondem às últimas melhorias publicadas no console.</p>
-      </section>
-    </section>
-    <section class="login-card" aria-labelledby="login-heading">
-      <div class="brand"><div class="brand-mark" aria-hidden="true"></div><div class="brand-text"><h1>Console de Atendimento</h1><span>Suporte Digital</span></div></div>
-      <h2 id="login-heading">Bem-vindo de volta.</h2>
-      <p class="lead">Entre com seu acesso individual para continuar.</p>
-      <form id="login-form" novalidate>
-        <div class="form-error" id="login-error" role="alert"></div>
-        <div class="field"><label for="login-email">E-mail</label><input type="email" id="login-email" autocomplete="username" required></div>
-        <div class="field"><label for="login-pass">Senha</label><input type="password" id="login-pass" autocomplete="current-password" required></div>
-        <button type="submit" class="btn btn-primary btn-block" id="login-submit">Entrar no console</button>
-      </form>
-      <div class="auth-foot">Esqueceu a senha ou ainda não tem acesso? Peça a um administrador da equipe — ele gera uma senha provisória para você.</div>
-    </section>
-  </div>
-</div>ine-height:1.5;}
-  .login-card{
-    width:100%;max-width:420px;justify-self:end;padding:clamp(25px,3vw,36px);
-    background:rgba(17,28,39,.94);border:1px solid var(--login-border);
-    border-radius:22px;box-shadow:0 28px 90px rgba(0,0,0,.35);backdrop-filter:blur(14px);
-  }
-  .login-card .brand{margin-bottom:34px;}
-  .login-card .brand-text h1{color:#f0f5f8;}
-  .login-card .brand-text span{color:#94a8b7;}
-  .login-card h2{font-size:25px;letter-spacing:-.035em;color:#f0f5f8;margin:0 0 7px;}
-  .login-card p.lead{font-size:13px;color:#9aabb9;margin:0 0 25px;}
-  .login-card .field label{color:#c3d0d9;}
-  .login-card input{
-    color:#eef4f7;background:#0c151e;border-color:rgba(177,199,215,.20);
-  }
-  .login-card input:focus{border-color:#83b7a2;box-shadow:0 0 0 3px rgba(131,183,162,.13);}
-  .login-card input::placeholder{color:#718595;}
-  .login-card .btn-primary{background:#477b68;border-color:#477b68;color:#fff;min-height:46px;}
-  .login-card .btn-primary:hover{background:#568d78;border-color:#568d78;}
-  .login-card .auth-foot{color:#8799a7;font-size:11.5px;}
-  .login-card .form-error{color:#ffb8b8;background:rgba(170,55,55,.18);}
-  @media(max-width:760px){
-    .login-auth{padding:25px 16px;}
-    .login-shell{grid-template-columns:1fr;gap:25px;max-width:520px;}
-    .login-story{padding:4px 0 0;}
-    .login-eyebrow{margin-bottom:16px;}
-    .login-title{font-size:clamp(34px,10vw,48px);}
-    .login-subtitle{font-size:13px;margin-bottom:20px;}
-    .login-release{padding:17px;}
-    .login-card{justify-self:stretch;max-width:none;}
-    .login-card .brand{margin-bottom:25px;}
-  }
-  @media(prefers-reduced-motion:no-preference){
-    .login-story,.login-card{animation:login-enter .55s ease both;}
-    .login-card{animation-delay:.08s;}
-    @keyframes login-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-  }
+/* Login 2.0 */
+.login-auth{min-height:100vh;padding:clamp(20px,4vw,56px);background:radial-gradient(ellipse at 15% 15%,rgba(66,111,99,.20),transparent 38%),radial-gradient(ellipse at 85% 85%,rgba(48,91,119,.17),transparent 36%),#0b1118;color:#edf4f8}
+.login-shell{width:min(1080px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.login-story{padding:clamp(4px,2vw,24px) 0}.login-eyebrow{display:inline-flex;align-items:center;gap:9px;color:#a9cbbb;font:600 11px/1.2 monospace;letter-spacing:.13em;text-transform:uppercase;margin-bottom:26px}.login-eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:#83b7a2;box-shadow:0 0 16px #83b7a288}
+.login-title{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-.055em;font-weight:700;margin:0 0 16px;max-width:620px;color:#f3f7fa}.login-subtitle{font-size:15px;line-height:1.7;color:#a8b8c5;max-width:510px;margin:0 0 34px}
+.login-release{max-width:570px;border:1px solid rgba(177,199,215,.15);border-radius:18px;background:linear-gradient(145deg,rgba(25,40,53,.92),rgba(16,27,38,.88));padding:21px 22px;box-shadow:0 22px 70px #0003}
+.login-release-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.login-release-head h2{font-size:13px;margin:0;color:#e8f0f5}.login-release-label{font:500 10px monospace;color:#9fcab6;border:1px solid #83b7a244;background:#83b7a211;border-radius:999px;padding:6px 9px}
+.login-release-item{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-top:1px solid #b1c7d71c}.login-release-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#83b7a218;color:#a9d2bf}.login-release-item h3{font-size:13px;margin:0 0 4px;color:#e8f0f5}.login-release-item p{font-size:12px;line-height:1.55;margin:0;color:#9aabb9}.login-release-date{display:block;margin-top:7px;color:#73899a;font:10px monospace}.login-release-foot{margin:14px 0 0;color:#718595;font-size:11px}
+.login-card{width:100%;max-width:420px;justify-self:end;padding:clamp(25px,3vw,36px);background:rgba(17,28,39,.96);border:1px solid rgba(177,199,215,.15);border-radius:22px;box-shadow:0 28px 90px #0006}.login-card .brand{margin-bottom:34px}.login-card .brand-text h1,.login-card h2{color:#f0f5f8}.login-card .brand-text span,.login-card p.lead{color:#9aabb9}.login-card h2{font-size:25px;margin:0 0 7px}.login-card p.lead{font-size:13px;margin:0 0 25px}.login-card .field label{color:#c3d0d9}.login-card input{color:#eef4f7;background:#0c151e;border-color:#b1c7d733}.login-card input:focus{border-color:#83b7a2;box-shadow:0 0 0 3px #83b7a222}.login-card .btn-primary{background:#477b68;border-color:#477b68;color:#fff;min-height:46px}.login-card .btn-primary:hover{background:#568d78}.login-card .auth-foot{color:#8799a7;font-size:11.5px}
+@media(max-width:760px){.login-auth{padding:25px 16px}.login-shell{grid-template-columns:1fr;gap:25px;max-width:520px}.login-title{font-size:clamp(34px,10vw,48px)}.login-subtitle{font-size:13px;margin-bottom:20px}.login-release{padding:17px}.login-card{justify-self:stretch;max-width:none}.login-card .brand{margin-bottom:25px}}
 </style>
 </head>
 <body>
@@ -760,20 +649,28 @@
 </div>
 
 <!-- ============ Login ============ -->
-<div class="auth" id="screen-login" hidden>
-  <div class="auth-card">
-    <div class="brand"><div class="brand-mark" aria-hidden="true"></div><div class="brand-text"><h1>Console de Atendimento</h1><span>Respostas, contatos e bloco de notas</span></div></div>
-    <h2>Entrar</h2>
-    <p class="lead">Use o e-mail cadastrado pelo administrador da equipe.</p>
-    <form id="login-form" novalidate>
-      <div class="form-error" id="login-error" role="alert"></div>
-      <div class="field"><label for="login-email">E-mail</label><input type="email" id="login-email" autocomplete="username" required></div>
-      <div class="field"><label for="login-pass">Senha</label><input type="password" id="login-pass" autocomplete="current-password" required></div>
-      <button type="submit" class="btn btn-primary btn-block" id="login-submit">Entrar</button>
-    </form>
-    <div class="auth-foot">Esqueceu a senha ou ainda não tem acesso? Peça a um administrador da equipe — ele gera uma senha provisória para você.</div>
-  </div>
-</div>
+<div class="auth login-auth" id="screen-login" hidden>
+<div class="login-shell">
+<section class="login-story" aria-labelledby="login-welcome">
+<div class="login-eyebrow">Central de operações · Suporte Digital</div>
+<h1 class="login-title" id="login-welcome">Tudo o que o suporte precisa. Em um só lugar.</h1>
+<p class="login-subtitle">Conhecimento, contatos e ferramentas para tornar cada atendimento mais simples, rápido e consistente.</p>
+<section class="login-release" aria-labelledby="login-release-title">
+<div class="login-release-head"><h2 id="login-release-title">O que há de novo</h2><span class="login-release-label">ATUALIZAÇÕES RECENTES</span></div>
+<div class="login-release-item"><span class="login-release-icon">▧</span><div><h3>Imagens de referência nas respostas</h3><p>Orientações com imagens para facilitar a compreensão dos procedimentos.</p><time class="login-release-date" datetime="2026-11-10">10 NOV 2026 · NOVO RECURSO</time></div></div>
+<div class="login-release-item"><span class="login-release-icon">⌕</span><div><h3>Visualização ampliada de imagens</h3><p>Abra imagens de referência em uma visualização ampliada.</p><time class="login-release-date" datetime="2026-11-10">10 NOV 2026 · MELHORIA</time></div></div>
+<div class="login-release-item"><span class="login-release-icon">▤</span><div><h3>Ajustes na apresentação dos cards</h3><p>Correções de quebras de texto e sobreposição no cabeçalho.</p><time class="login-release-date" datetime="2026-11-10">10 NOV 2026 · CORREÇÃO</time></div></div>
+<p class="login-release-foot">Novidades das últimas melhorias publicadas no console.</p>
+</section></section>
+<section class="login-card" aria-labelledby="login-heading">
+<div class="brand"><div class="brand-mark" aria-hidden="true"></div><div class="brand-text"><h1>Console de Atendimento</h1><span>Suporte Digital</span></div></div>
+<h2 id="login-heading">Bem-vindo de volta.</h2><p class="lead">Entre com seu acesso individual para continuar.</p>
+<form id="login-form" novalidate><div class="form-error" id="login-error" role="alert"></div>
+<div class="field"><label for="login-email">E-mail</label><input type="email" id="login-email" autocomplete="username" required></div>
+<div class="field"><label for="login-pass">Senha</label><input type="password" id="login-pass" autocomplete="current-password" required></div>
+<button type="submit" class="btn btn-primary btn-block" id="login-submit">Entrar no console</button></form>
+<div class="auth-foot">Esqueceu a senha ou ainda não tem acesso? Peça a um administrador da equipe — ele gera uma senha provisória para você.</div>
+</section></div></div>
 
 <!-- ============ Trocar senha (obrigatório no 1º acesso) ============ -->
 <div class="auth" id="screen-password" hidden>
