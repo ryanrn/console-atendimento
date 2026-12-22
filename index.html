@@ -2571,7 +2571,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     $("search").placeholder = "Pesquisar respostas, contatos e links…";
     if (v === "bloco"){ if (!state.padDate) state.padDate = todayIso(); loadPadEditor(!!opts.focus); }
     else if (v === "equipe"){ renderTeam(); loadMembers(); }
-    else if (v === "atualizacoes"){ renderAdminUpdates(); if (!state.atualizacoesLoaded) loadAdminUpdates(); }
+    else if (v === "atualizacoes"){ renderAdminUpdates(); loadAdminUpdates(); }
     else if (v === "links"){ renderLinks(); if (Date.now() - state.linksLastFetch > 30000) loadLinks(); if (opts.focus) $("search").focus(); }
     else if (v === "busca" || v === "favoritos"){ renderDiscovery(); if (opts.focus) $("search").focus(); }
     else if (v === "contatos"){ renderContatos(); if (opts.focus) $("search").focus(); }
