@@ -2644,7 +2644,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     try{
       var r = await sb.from("console_atualizacoes")
         .select("id, versao, titulo, descricao, categoria, publicado, arquivado, publicado_em, criado_em, atualizado_em")
-        .order("criado_em", { ascending: false });
+        .order("atualizado_em", { ascending: false });
       if (r.error) throw r.error;
       state.atualizacoes = r.data || [];
       state.atualizacoesLoaded = true;
@@ -2686,7 +2686,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var archiveAction = item.arquivado ? "" : '<button type="button" class="btn btn-sm" data-update-action="arquivar" data-update-id="' + escapeHtml(item.id) + '">Arquivar</button>';
       return '<article class="updates-admin-row">' +
         '<div class="updates-admin-copy">' +
-          '<div class="updates-admin-meta"><span class="updates-version">' + escapeHtml(item.versao) + '</span><span class="updates-status ' + statusClass + '">' + status + '</span><span class="updates-category">' + escapeHtml(updateCategoryLabel(item.categoria)) + '</span><time>' + escapeHtml(updateDateLabel(item.publicado_em || item.criado_em)) + '</time></div>' +
+          '<div class="updates-admin-meta"><span class="updates-version">' + escapeHtml(item.versao) + '</span><span class="updates-status ' + statusClass + '">' + status + '</span><span class="updates-category">' + escapeHtml(updateCategoryLabel(item.categoria)) + '</span><time>' + escapeHtml(updateDateLabel(item.publicado_em || item.atualizado_em || item.criado_em)) + '</time></div>' +
           '<h3>' + escapeHtml(item.titulo) + '</h3><p>' + escapeHtml(item.descricao).replace(/\n/g, "<br>") + '</p>' +
         '</div><div class="updates-admin-actions">' +
           '<button type="button" class="btn btn-sm" data-update-action="editar" data-update-id="' + escapeHtml(item.id) + '">Editar</button>' +
