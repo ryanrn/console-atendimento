@@ -20,7 +20,11 @@ create table if not exists public.console_atualizacoes (
   constraint console_atualizacoes_titulo_check
     check (char_length(btrim(titulo)) between 1 and 100),
   constraint console_atualizacoes_descricao_check
-    check (char_length(btrim(descricao)) between 1 and 600)
+    check (char_length(btrim(descricao)) between 1 and 600),
+  constraint console_atualizacoes_publicacao_check
+    check (not publicado or publicado_em is not null),
+  constraint console_atualizacoes_arquivo_check
+    check (not (publicado and arquivado))
 );
 
 create index if not exists console_atualizacoes_publicadas_idx
@@ -90,7 +94,7 @@ with check (
       and m.ativo = true
       and m.papel = 'admin'
   )
-  and (criado_por is null or criado_por = (select auth.uid()))
+  and criado_por = (select auth.uid())
 );
 
 drop policy if exists "console atualizacoes admin atualizar"
