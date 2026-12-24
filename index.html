@@ -95,8 +95,10 @@
   /* Tema sazonal: camada leve, independente da paleta operacional. */
   #holiday-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;display:none}
   body.holiday-theme #holiday-snow{display:block}
-  .holiday-flake{position:absolute;top:-10px;left:var(--snow-left);width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:rgba(226,237,248,.58);box-shadow:0 0 7px rgba(226,237,248,.18);opacity:0;pointer-events:none;animation:holidaySnowFall var(--snow-duration) linear var(--snow-delay) infinite}
-  @keyframes holidaySnowFall{0%{transform:translate3d(0,-4vh,0);opacity:0}12%{opacity:.38}88%{opacity:.28}100%{transform:translate3d(var(--snow-drift),105vh,0);opacity:0}}
+  .holiday-flake{position:absolute;top:-10px;left:var(--snow-left);width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:rgba(236,244,252,.72);box-shadow:0 0 7px rgba(226,237,248,.24);color:rgba(238,246,253,.82);opacity:0;pointer-events:none;animation:holidaySnowFall var(--snow-duration) linear var(--snow-delay) infinite}
+  .holiday-flake.is-dot{background:rgba(236,244,252,.72);box-shadow:0 0 7px rgba(226,237,248,.24)}
+  .holiday-flake.is-snowflake{display:flex;align-items:center;justify-content:center;background:transparent;border-radius:0;box-shadow:none;font-size:var(--snow-size);line-height:1;text-shadow:0 0 6px rgba(226,237,248,.32)}
+  @keyframes holidaySnowFall{0%{transform:translate3d(0,-4vh,0);opacity:0}12%{opacity:.48}88%{opacity:.34}100%{transform:translate3d(var(--snow-drift),105vh,0);opacity:0}}
   .holiday-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 11px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text-muted);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
   .holiday-toggle:hover{background:var(--surface-2);border-color:#526173;color:var(--text)}
   .holiday-toggle[aria-pressed="true"]{background:var(--surface-2);border-color:#465466;color:var(--text)}
@@ -1513,9 +1515,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     holidaySnowCreated=true;
     for(var i=0;i<26;i++){
       var flake=document.createElement("span");
-      flake.className="holiday-flake";
+      var isSnowflake=i%3===0;
+      flake.className="holiday-flake "+(isSnowflake?"is-snowflake":"is-dot");
+      if(isSnowflake)flake.textContent="❄";
       flake.style.setProperty("--snow-left",(Math.random()*100).toFixed(2)+"%");
-      flake.style.setProperty("--snow-size",(2+Math.random()*3).toFixed(1)+"px");
+      flake.style.setProperty("--snow-size",isSnowflake?(9+Math.random()*2).toFixed(1)+"px":(2.5+Math.random()*1.5).toFixed(1)+"px");
       flake.style.setProperty("--snow-duration",(15+Math.random()*17).toFixed(1)+"s");
       flake.style.setProperty("--snow-delay",(-Math.random()*30).toFixed(1)+"s");
       flake.style.setProperty("--snow-drift",(Math.random()*72-36).toFixed(1)+"px");
