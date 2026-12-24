@@ -3452,7 +3452,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if ($("drawer").classList.contains("open")){ closeDetail(); return true; }
     return false;
   }
-  function closeAllPanels(){ closeImageLightbox(); Object.keys(MODALS).forEach(function(k){ $(MODALS[k]).classList.remove("show"); }); closeDetail(); }
+  function closeAllPanels(){ closeImageLightbox(); Object.keys(MODALS).forEach(function(k){ $(MODALS[k]).classList.remove("show"); }); state.reportTarget=null; closeDetail(); }
 
   var confirmAction = null;
   function askConfirm(title, body, okLabel, action, neutral){
