@@ -97,7 +97,7 @@
   body.holiday-theme #holiday-snow{display:block}
   .holiday-flake{position:absolute;top:-10px;left:var(--snow-left);width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:rgba(226,237,248,.58);box-shadow:0 0 7px rgba(226,237,248,.18);opacity:0;pointer-events:none;animation:holidaySnowFall var(--snow-duration) linear var(--snow-delay) infinite}
   @keyframes holidaySnowFall{0%{transform:translate3d(0,-4vh,0);opacity:0}12%{opacity:.38}88%{opacity:.28}100%{transform:translate3d(var(--snow-drift),105vh,0);opacity:0}}
-  .holiday-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 11px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text-muted);font:600 12.5px inherit;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .holiday-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 11px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text-muted);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
   .holiday-toggle:hover{background:var(--surface-2);border-color:#526173;color:var(--text)}
   .holiday-toggle[aria-pressed="true"]{background:var(--surface-2);border-color:#465466;color:var(--text)}
   .holiday-toggle svg{display:block;flex:none}
