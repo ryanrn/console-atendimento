@@ -61,19 +61,21 @@ Configuração do Supabase aplicada no projeto conectado:
 2. `supabase/console-scripts-filename-fix.sql` — validação da extensão `.user.js`.
 3. `supabase/console-scripts-storage-read-policy.sql` — restringe o Storage a arquivos ligados a scripts publicados; administradores ativos podem ler os arquivos de rascunhos.
 4. `supabase/console-scripts-source-column.sql` — permite anexos iniciais guardados como conteúdo textual protegido por RLS.
+5. `supabase/console-scripts-distribution.sql` — cria tokens individuais para os endereços estáveis de instalação e atualização.
+6. `supabase/console-scripts-install-bootstrap-versions.sql` — incrementa o patch dos scripts já publicados no primeiro pacote, para que instalações antigas reconheçam a nova versão.
 
-Scripts já adicionados e publicados na biblioteca:
-- `Copiar codigo MS (Salesforce)-1.0.user.js`
-- `Abrir Downloads em Blob (visualizar em vez de baixar)-1.0.user.js`
+### Instalação e atualização
 
-Os dois anexos mantêm o código original, sem modificações. Os downloads desses anexos são gerados a partir do conteúdo preservado no banco; novos uploads feitos pelo painel continuam usando o bucket privado.
-
-- Membros ativos podem consultar e baixar apenas scripts publicados e não arquivados.
-- Administradores ativos podem enviar, editar, publicar, retirar do ar e arquivar scripts.
-- O bucket é privado, limita cada arquivo a 256 KiB e aceita conteúdo JavaScript/texto.
-- O Console não executa os arquivos: eles são distribuídos como download para importação manual no Tampermonkey.
-- O formulário exige `.user.js`, o cabeçalho `==UserScript==`, `@name` e `@match` ou `@include`.
-- Antes de publicar, revise o código, o escopo `@match` e as permissões `@grant`. Não inclua credenciais ou dados de pacientes.
+- O botão **Instalar no Tampermonkey** abre o arquivo `.user.js` servido diretamente ao navegador. A pessoa revisa o código e confirma a instalação na extensão; não há instalação silenciosa.
+- **Baixar .user.js** permanece disponível como alternativa manual.
+- A Edge Function `tampermonkey-script` valida a sessão de membros ativos e usa a service role somente no servidor. Ela sincroniza uma cópia do script aprovado para o bucket público `console-scripts-public`.
+- O bucket original `console-scripts` continua privado e é a fonte administrativa. O bucket público contém somente cópias dos scripts publicados, servidas por uma URL estável e individual por script. O bucket é criado automaticamente na primeira instalação.
+- O arquivo distribuído recebe `@version`, `@updateURL` e `@downloadURL` com a versão e o endereço estável; o código original não é alterado.
+- Ao publicar ou atualizar um script pelo painel, a cópia pública é sincronizada. Ao retirar do ar ou arquivar, a cópia pública é removida.
+- A função bloqueia a cópia pública quando detecta uma possível senha, token ou chave fixa no código. Esses scripts continuam disponíveis pelo download autenticado, mas precisam ser revisados antes de receber instalação e atualização por URL.
+- Quem instalou uma cópia antiga pelo método manual precisa instalar novamente uma vez pelo botão novo para registrar o endereço de atualização. A partir daí, o Tampermonkey consulta as versões novas conforme a configuração da extensão.
+- A versão cadastrada deve ser numérica, como `1.0.1` ou `2.6.2`. Antes de publicar, revise o código, o escopo `@match` e as permissões `@grant`. Não inclua credenciais ou dados de pacientes.
+- O Console apenas armazena e distribui os arquivos; ele nunca executa userscripts.
 
 ## Atualização automática do Console
 

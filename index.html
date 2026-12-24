@@ -6,7 +6,7 @@
 <title>Console de Atendimento</title>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <meta name="theme-color" content="#0B0F14">
-<meta name="console-version" content="2026.12.24.1">
+<meta name="console-version" content="2026.12.24.2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -819,6 +819,7 @@
   .script-tag{font-size:10px;color:var(--text-muted);background:var(--surface-2);border-radius:4px;padding:4px 7px}
   .script-notes{font-size:11px;line-height:1.5;color:var(--text-muted);margin:0;padding:9px 10px;background:var(--surface-2);border-radius:5px}.script-notes strong{color:var(--text)}
   .script-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:11px;margin-top:auto;border-top:1px solid var(--border)}
+  .script-card-download-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   .script-file-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:10px "JetBrains Mono",monospace;color:var(--text-muted)}
   .script-admin-actions{display:flex;gap:6px;flex-wrap:wrap;padding-top:9px;border-top:1px solid var(--border)}
   @media(max-width:820px){.scripts-guide-steps{grid-template-columns:1fr}.scripts-guide-step:nth-last-child(1){border-bottom:0}}
@@ -1078,26 +1079,27 @@
         </article>
         <article class="scripts-guide-step">
           <span class="scripts-step-number">03</span><div>
-            <h4>Baixe o script pela biblioteca</h4>
-            <p>Encontre o script desejado nesta aba e clique em <em>Baixar .user.js</em>. O arquivo será salvo no computador. Leia a descrição, os sistemas atendidos e os navegadores testados antes de instalar.</p>
+            <h4>Instale diretamente pela biblioteca</h4>
+            <p>Encontre o script desejado e clique em <em>Instalar no Tampermonkey</em>. Uma nova aba abrirá a tela da extensão com o código para revisão. Confirme a instalação para adicionar o script ao navegador.</p>
           </div>
         </article>
         <article class="scripts-guide-step">
           <span class="scripts-step-number">04</span><div>
-            <h4>Importe o arquivo no Tampermonkey</h4>
+            <h4>Download manual (alternativa)</h4>
+            <p>Se a instalação direta não abrir ou você preferir importar manualmente, use <em>Baixar .user.js</em> no cartão do script e siga estes passos:</p>
             <ol>
               <li>Clique no ícone do Tampermonkey e abra o <strong>Dashboard</strong>.</li>
               <li>Clique em <strong>Create a new script</strong> (Criar novo script).</li>
               <li>Abra o arquivo baixado <code>.user.js</code> no Bloco de Notas do Windows.</li>
               <li>No Bloco de Notas, pressione <strong>Ctrl+A</strong> e depois <strong>Ctrl+C</strong>.</li>
-              <li>Volte ao editor do Tampermonkey, apague o modelo que estiver lá e cole o código com <strong>Ctrl+V</strong>.</li>
-              <li>Confira o cabeçalho, o nome e as regras de sites do script. Depois pressione <strong>Ctrl+S</strong> para salvar.</li>
+              <li>Volte ao editor do Tampermonkey, apague o modelo e cole o código com <strong>Ctrl+V</strong>.</li>
+              <li>Confira o cabeçalho e as regras de sites. Depois pressione <strong>Ctrl+S</strong> para salvar.</li>
             </ol>
-            <p class="scripts-step-note">O script ficará listado no Dashboard do Tampermonkey. Deixe-o ativado somente se você precisar daquela automação e estiver usando uma página coberta pelo @match.</p>
+            <p class="scripts-step-note">Para receber atualizações automáticas, instale pelo botão principal da biblioteca pelo menos uma vez. Scripts adicionados manualmente com o procedimento antigo não recebem automaticamente o novo endereço de atualização.</p>
           </div>
         </article>
       </div>
-      <div class="scripts-safety"><span class="scripts-safety-mark">!</span><p><strong>Use somente scripts publicados nesta biblioteca.</strong> Um userscript pode ler ou modificar informações das páginas indicadas no cabeçalho <code>@match</code> e solicitar permissões adicionais por <code>@grant</code>. Confira o escopo e nunca instale código de fontes desconhecidas. O Console apenas armazena e distribui os arquivos; ele não executa os scripts.</p></div>
+      <div class="scripts-safety"><span class="scripts-safety-mark">!</span><p><strong>Use somente scripts publicados nesta biblioteca.</strong> Um userscript pode ler ou modificar informações das páginas indicadas no cabeçalho <code>@match</code> e solicitar permissões adicionais por <code>@grant</code>. Confira o escopo e nunca instale código de fontes desconhecidas. Para proteger a equipe, scripts com possíveis senhas, tokens ou chaves fixas são bloqueados na instalação por URL; nesses casos, o download autenticado continua disponível até a revisão do código. O Console apenas armazena e distribui os arquivos; ele não executa os scripts.</p></div>
       <div class="scripts-teams-help"><span class="scripts-teams-mark">?</span><div><strong>Ficou com dúvida durante a instalação?</strong><p>Teams - Ryan Felipe Felix</p></div></div>
     </section>
     <div class="scripts-library-toolbar">
@@ -3006,6 +3008,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var browsers = (x.navegadores||[]).map(function(b){return '<span class="script-browser-tag">'+escapeHtml(b)+'</span>';}).join("");
       var tags = (x.tags||[]).map(function(t){return '<span class="script-tag">'+escapeHtml(t)+'</span>';}).join("");
       var reportAction = x.publicado && !x.arquivado ? '<button class="btn btn-report-icon" type="button" data-script-action="sinalizar" data-script-id="'+escapeHtml(x.id)+'" aria-label="Sinalizar conteúdo" title="Sinalizar conteúdo">'+REPORT_ICON+'</button>' : "";
+      var installAction = x.publicado && !x.arquivado ? '<button class="btn btn-primary btn-sm" type="button" data-script-action="instalar" data-script-id="'+escapeHtml(x.id)+'">Instalar no Tampermonkey</button>' : "";
       var actions = admin ? '<div class="script-admin-actions"><button class="btn btn-sm" type="button" data-script-action="editar" data-script-id="'+escapeHtml(x.id)+'">Editar</button>' +
         (x.arquivado ? '<button class="btn btn-sm" type="button" data-script-action="restaurar" data-script-id="'+escapeHtml(x.id)+'">Restaurar</button>' :
         '<button class="btn btn-sm" type="button" data-script-action="'+(x.publicado?'retirar':'publicar')+'" data-script-id="'+escapeHtml(x.id)+'">'+(x.publicado?'Retirar do ar':'Publicar')+'</button><button class="btn btn-sm" type="button" data-script-action="arquivar" data-script-id="'+escapeHtml(x.id)+'">Arquivar</button>')+'</div>' : "";
@@ -3015,7 +3018,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         (x.sistemas?'<p class="script-target"><span>FUNCIONA EM</span>'+escapeHtml(x.sistemas)+'</p>':'')+
         '<div class="script-browser-tags">'+browsers+'</div>'+(tags?'<div class="script-tags">'+tags+'</div>':'')+
         (x.observacoes?'<p class="script-notes"><strong>Observação:</strong> '+escapeHtml(x.observacoes)+'</p>':'')+
-        '<div class="script-card-footer"><span class="script-file-name">'+escapeHtml(x.arquivo_nome)+'</span><div class="script-card-download-actions">'+reportAction+'<button class="btn btn-primary btn-sm" type="button" data-script-action="baixar" data-script-id="'+escapeHtml(x.id)+'">Baixar .user.js</button></div></div>'+actions+'</article>';
+        '<div class="script-card-footer"><span class="script-file-name">'+escapeHtml(x.arquivo_nome)+'</span><div class="script-card-download-actions">'+reportAction+installAction+'<button class="btn btn-sm" type="button" data-script-action="baixar" data-script-id="'+escapeHtml(x.id)+'">Baixar .user.js</button></div></div>'+actions+'</article>';
     }).join("");
   }
   async function loadScripts(force){
@@ -3062,6 +3065,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var title=$("script-title").value.trim(), version=$("script-version").value.trim(), desc=$("script-description").value.trim();
     var browsers=selectedScriptBrowsers(), file=$("script-file").files[0]||null, existing=state.editingScriptId?scriptById(state.editingScriptId):null;
     if(!title||!version||!desc){setError("scripts-error","Preencha nome, versão e descrição.");return;}
+    if(!/^\\d+(?:\\.\\d+){0,3}$/.test(version)){setError("scripts-error","Use uma versão numérica, como 1.0, 1.2.3 ou 2.6.0. Ela é usada nas atualizações automáticas do Tampermonkey.");return;}
     if(!browsers.length){setError("scripts-error","Selecione pelo menos um navegador testado.");return;}
     if(!existing&&!file){setError("scripts-error","Selecione o arquivo .user.js.");return;}
     try{await validateUserscriptFile(file);}catch(err){setError("scripts-error",err.message);return;}
@@ -3097,12 +3101,56 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         var removed=await sb.storage.from(SCRIPT_BUCKET).remove([oldPath]);
         if(removed.error)console.warn("O arquivo antigo permaneceu no bucket.",removed.error);
       }
-      closeScriptEditor(); await loadScripts(true); showToast(publish?"Script publicado para a equipe":"Script salvo como rascunho");
+      var distributionWarning = "";
+      try{ await syncScriptDistribution(scriptId); }
+      catch(syncError){ distributionWarning = friendlyError(syncError,"falha na distribuição pública"); console.warn("Distribuição do userscript não sincronizada.",syncError); }
+      closeScriptEditor(); await loadScripts(true);
+      showToast(distributionWarning ? "Script salvo; atenção: não foi possível sincronizar a instalação automática." : (publish?"Script publicado para a equipe":"Script salvo como rascunho"));
     }catch(err){
       if(uploadedPath)await sb.storage.from(SCRIPT_BUCKET).remove([uploadedPath]);
       setError("scripts-error",friendlyError(err,"Não foi possível salvar o script."));
     }finally{busy(button,false);}
   }
+  async function invokeScriptDistribution(payload){
+    var result=await sb.functions.invoke("tampermonkey-script",{body:payload});
+    if(result.error){
+      var message=result.error.message||"Não foi possível concluir a distribuição do script.";
+      try{
+        var response=result.error.context;
+        if(response&&typeof response.clone==="function"){
+          var details=await response.clone().json();
+          if(details&&typeof details.error==="string")message=details.error;
+        }
+      }catch(e){}
+      throw new Error(message);
+    }
+    if(!result.data||!result.data.ok)throw new Error("Não foi possível concluir a distribuição do script.");
+    return result.data;
+  }
+
+  async function syncScriptDistribution(id){
+    return invokeScriptDistribution({action:"sync-one",id:id});
+  }
+
+  async function installScript(item,button){
+    if(!item||!item.publicado||item.arquivado)return;
+    // Abrimos a aba dentro do gesto do usuário para evitar bloqueio de pop-up.
+    var installWindow=window.open("about:blank","_blank");
+    if(!installWindow){showToast("Permita pop-ups deste site para abrir o instalador do Tampermonkey.");return;}
+    busy(button,true,"Preparando instalação…");
+    try{
+      var result=await invokeScriptDistribution({action:"install-link",id:item.id});
+      var installUrl=result&&result.url;
+      if(typeof installUrl!=="string"||!installUrl)throw new Error("Não foi possível gerar o endereço de instalação.");
+      installWindow.opener=null;
+      installWindow.location.replace(installUrl);
+      showToast("Instalador aberto. Confirme a instalação no Tampermonkey.");
+    }catch(err){
+      try{installWindow.close();}catch(e){}
+      showToast(friendlyError(err,"Não foi possível abrir o instalador."));
+    }finally{busy(button,false);}
+  }
+
   function downloadScriptFile(blob,filename){
     var url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename||"script.user.js";
     document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},3000);
@@ -3133,12 +3181,17 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     else if(action==="restaurar")payload={publicado:false,arquivado:false};else return;
     var r=await sb.from("console_scripts").update(payload).eq("id",id).select("id");
     if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error("permission denied");
-    await loadScripts(true);showToast(action==="publicar"?"Script publicado para a equipe":action==="retirar"?"Script retirado da biblioteca":action==="arquivar"?"Script arquivado":"Script restaurado como rascunho");
+    var distributionWarning = "";
+    try{ await syncScriptDistribution(id); }
+    catch(syncError){ distributionWarning = friendlyError(syncError,"falha na distribuição pública"); console.warn("Distribuição do userscript não sincronizada.",syncError); }
+    await loadScripts(true);
+    showToast(distributionWarning ? "Status salvo; atenção: a distribuição do script não foi sincronizada." : (action==="publicar"?"Script publicado para a equipe":action==="retirar"?"Script retirado da biblioteca":action==="arquivar"?"Script arquivado":"Script restaurado como rascunho"));
   }
   function handleScriptAction(e){
     var b=e.target.closest("[data-script-action]");if(!b)return;
     var id=b.getAttribute("data-script-id"),action=b.getAttribute("data-script-action"),item=scriptById(id);if(!item)return;
     if(action==="baixar"){downloadScript(item,b);return;}
+    if(action==="instalar"){installScript(item,b);return;}
     if(action==="sinalizar"){openReportModal("script",item.id,item.titulo);return;}
     if(!isAdmin())return;
     if(action==="editar"){openScriptEditor(item);return;}

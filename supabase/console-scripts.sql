@@ -4,6 +4,7 @@
 
 create table if not exists public.console_scripts (
   id uuid primary key default gen_random_uuid(),
+  distribution_token uuid not null default gen_random_uuid(),
   titulo text not null,
   descricao text not null,
   versao text not null,
@@ -36,6 +37,9 @@ create table if not exists public.console_scripts (
   constraint console_scripts_navegadores_check
     check (cardinality(navegadores) between 1 and 2)
 );
+
+create unique index if not exists console_scripts_distribution_token_uidx
+  on public.console_scripts (distribution_token);
 
 create index if not exists console_scripts_publicados_idx
   on public.console_scripts (atualizado_em desc)
@@ -189,5 +193,7 @@ comment on table public.console_scripts is
   'Biblioteca de scripts Tampermonkey. O Console armazena e distribui arquivos como download; nunca executa userscripts.';
 comment on column public.console_scripts.storage_path is
   'Caminho do arquivo no bucket privado console-scripts.';
+comment on column public.console_scripts.distribution_token is
+  'Token aleatório individual usado na URL de instalação/atualização do Tampermonkey; o endpoint só entrega scripts publicados e não arquivados.';
 comment on column public.console_scripts.navegadores is
   'Navegadores testados e suportados pelo script, por exemplo Chrome e Edge.';
