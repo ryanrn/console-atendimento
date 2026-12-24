@@ -6,6 +6,7 @@
 <title>Console de Atendimento</title>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <meta name="theme-color" content="#0B0F14">
+<meta name="console-version" content="2026.12.24.1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -75,6 +76,17 @@
   :focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 
   .app{ position:relative; z-index:1; max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; }
+
+  /* Aviso discreto de atualização publicada. */
+  .version-update{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--shadow-sm)}
+  .version-update[hidden]{display:none}
+  .version-update-copy{display:flex;align-items:center;gap:10px;min-width:0}
+  .version-update-dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .version-update-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .version-update-text strong{font-size:13px;line-height:1.3}
+  .version-update-text span{font-size:12px;line-height:1.4;color:var(--text-muted)}
+  .version-update .btn{flex:none}
+  @media(max-width:520px){.version-update{align-items:flex-start;flex-direction:column}.version-update .btn{align-self:flex-end}}
 
   /* ---------- Brand ---------- */
   .brand{ display: flex; align-items: center; gap: 10px; margin-right: 6px; }
@@ -927,6 +939,10 @@
 
 <!-- ============ App ============ -->
 <div class="app" id="screen-app" hidden>
+  <div class="version-update" id="version-update" role="status" aria-live="polite" hidden>
+    <div class="version-update-copy"><span class="version-update-dot" aria-hidden="true"></span><div class="version-update-text"><strong>Nova versão disponível</strong><span>O Console foi atualizado. Atualize para carregar as melhorias.</span></div></div>
+    <button type="button" class="btn btn-primary btn-sm" id="version-update-now">Atualizar agora</button>
+  </div>
   <div class="topbar">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><img class="brand-mark-image" src="/assets/console-logo.svg" alt=""><span class="brand-hat"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M4.2 15.1c.4-4.4 4.2-8.6 10.1-10.6 1.8 4.5 1.8 8.1.5 11.3-3.7-.9-7.2-1.1-10.6-.7Z" fill="#C85D68"/><path d="M3.1 15.1c4.4-1.1 9.1-.8 13.8.6l-1.1 3.2c-4.6-1.2-8.7-1.3-13.5-.2Z" fill="#F2F4F7"/><circle cx="14.7" cy="4.1" r="2.5" fill="#F2F4F7"/></svg></span></div>
@@ -1676,8 +1692,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   function setError(id, msg){ var el = $(id); el.textContent = msg || ""; el.classList.toggle("show", !!msg); }
   function busy(btn, on, label){
-    if (on){ btn.dataset.label = btn.textContent; btn.textContent = label || "Aguarde…"; btn.disabled = true; }
-    else { if (btn.dataset.label) btn.textContent = btn.dataset.label; btn.disabled = false; }
+    if (on){ btn.dataset.label = btn.textContent; btn.dataset.busy = "true"; btn.textContent = label || "Aguarde…"; btn.disabled = true; }
+    else { if (btn.dataset.label) btn.textContent = btn.dataset.label; delete btn.dataset.busy; btn.disabled = false; }
   }
   function copyText(text, okMsg){
     var done = function(){ showToast(okMsg || "Texto copiado"); };
@@ -1872,6 +1888,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if ((initial === "equipe" || initial === "atualizacoes" || initial === "sinalizacoes") && !isAdmin()) initial = "respostas";
     if (initial === "busca") initial = "respostas";
     setView(initial, { focus: initial === "bloco" });
+    startConsoleVersionMonitor();
   }
 
   /* ---------- Respostas ---------- */
@@ -2283,6 +2300,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   var padSaveTimer = null;
   var padPending = {};   // dia -> true while not yet saved on the server
   var padSaving = false;
+
+  // A versão em execução é comparada com version.json, publicado junto com cada release.
+  var APP_VERSION = (document.querySelector('meta[name="console-version"]') || {}).content || "";
+  var latestAppVersion = "";
+  var versionDetectedAt = 0;
+  var versionCheckTimer = null;
+  var versionAutoRefreshTimer = null;
 
   function draftKey(){ return DRAFT_PREFIX + (state.session ? state.session.user.id : "anon"); }
   function saveDrafts(){
@@ -3457,6 +3481,66 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   function openModalNames(){ return Object.keys(MODALS).filter(function(k){ return $(MODALS[k]).classList.contains("show"); }); }
   function anyPanelOpen(){ return $("drawer").classList.contains("open") || openModalNames().length > 0; }
+
+  function canApplyConsoleUpdate(){
+    if ($("screen-app").hidden || !state.session || document.visibilityState !== "visible") return false;
+    if (anyPanelOpen() || !$("scripts-editor").hidden || !$("updates-editor").hidden) return false;
+    var lightbox = $("image-lightbox");
+    if (lightbox && !lightbox.hidden) return false;
+    if (Object.keys(padPending).length || padSaving) return false;
+    if (document.querySelector("#screen-app [data-busy='true']")) return false;
+    var active = document.activeElement;
+    if (active && active !== document.body && active !== document.documentElement){
+      var tag = active.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || active.isContentEditable) return false;
+    }
+    return true;
+  }
+
+  function applyConsoleUpdate(manual){
+    if (!latestAppVersion) return;
+    if (!canApplyConsoleUpdate()){
+      if (manual) showToast("Salve ou feche o que estiver editando antes de atualizar.");
+      return;
+    }
+    window.location.reload();
+  }
+
+  function maybeAutoApplyConsoleUpdate(){
+    if (!latestAppVersion || Date.now() - versionDetectedAt < 15000) return;
+    applyConsoleUpdate(false);
+  }
+
+  async function checkConsoleVersion(){
+    if (!APP_VERSION || $("screen-app").hidden || !state.session || !navigator.onLine) return;
+    try{
+      var response = await fetch("/version.json?check=" + Date.now(), {
+        cache: "no-store", credentials: "same-origin", headers: { "Accept": "application/json" }
+      });
+      if (!response.ok) return;
+      var payload = await response.json();
+      var publishedVersion = payload && typeof payload.version === "string" ? payload.version.trim() : "";
+      if (!publishedVersion) return;
+      if (publishedVersion !== APP_VERSION){
+        if (latestAppVersion !== publishedVersion) versionDetectedAt = Date.now();
+        latestAppVersion = publishedVersion;
+        $("version-update").hidden = false;
+        if (!versionAutoRefreshTimer) versionAutoRefreshTimer = window.setInterval(maybeAutoApplyConsoleUpdate, 5000);
+      }else{
+        latestAppVersion = "";
+        versionDetectedAt = 0;
+        $("version-update").hidden = true;
+        if (versionAutoRefreshTimer){ window.clearInterval(versionAutoRefreshTimer); versionAutoRefreshTimer = null; }
+      }
+    }catch(err){ /* Falhas temporárias de rede não interrompem o Console. */ }
+  }
+
+  function startConsoleVersionMonitor(){
+    if (versionCheckTimer) return;
+    checkConsoleVersion();
+    versionCheckTimer = window.setInterval(checkConsoleVersion, 60000);
+  }
+
   function syncOverlay(){ $("overlay").classList.toggle("show", anyPanelOpen()); }
   function closeTop(){
     if(closeImageLightbox())return true;
@@ -3481,6 +3565,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   /* ---------- Events ---------- */
   function wire(){
+    $("version-update-now").addEventListener("click", function(){ applyConsoleUpdate(true); });
+    document.addEventListener("focusout", function(){ window.setTimeout(maybeAutoApplyConsoleUpdate, 250); });
     $("holiday-toggle").addEventListener("click",function(){
       setHolidayTheme(!holidayEnabled,true);
       showToast(holidayEnabled?"Tema de Natal ativado":"Tema de Natal desativado");
@@ -3683,8 +3769,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         if (isAdmin()) loadMembers();
       }
     }
-    window.addEventListener("focus", refreshIfStale);
-    document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "visible") refreshIfStale(); else if (Object.keys(padPending).length) flushPad(); });
+    window.addEventListener("focus", function(){ refreshIfStale(); checkConsoleVersion(); maybeAutoApplyConsoleUpdate(); });
+    document.addEventListener("visibilitychange", function(){
+      if (document.visibilityState === "visible"){ refreshIfStale(); checkConsoleVersion(); maybeAutoApplyConsoleUpdate(); }
+      else if (Object.keys(padPending).length) flushPad();
+    });
 
     setInterval(function(){
       if (!$('screen-app').hidden && state.session && state.view === "links" && Date.now() - state.linksLastFetch > 30000) loadLinks();
