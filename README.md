@@ -22,7 +22,12 @@ Sistema web desenvolvido para facilitar a rotina da equipe de suporte, centraliz
 
 ## Patch Notes
 
-A tabela `public.console_atualizacoes` armazena o histórico de versões. Para configurar o recurso, execute `supabase/console-atualizacoes.sql` no SQL Editor do Supabase.
+A tabela `public.console_atualizacoes` armazena o histórico de versões. A configuração está dividida em duas migrations, que devem ser aplicadas nesta ordem:
+
+1. `supabase/console-atualizacoes.sql` — cria a tabela, políticas RLS, índices e registros históricos.
+2. `supabase/console-atualizacoes_privileges.sql` — restringe os privilégios SQL explícitos, deixando `anon` somente com leitura.
+
+As duas migrations já foram aplicadas no projeto Supabase conectado.
 
 - Usuários não autenticados consultam somente registros publicados e não arquivados, exibidos na tela de login.
 - Administradores ativos podem criar, editar, publicar, retirar do ar e arquivar atualizações.
