@@ -72,6 +72,7 @@ Configuração do Supabase aplicada no projeto conectado:
 - O bucket original `console-scripts` continua privado e é a fonte administrativa. O bucket público contém somente cópias dos scripts publicados, servidas por uma URL estável e individual por script. O bucket é criado automaticamente na primeira instalação.
 - O arquivo distribuído recebe `@version`, `@updateURL` e `@downloadURL` com a versão e o endereço estável; o código original não é alterado.
 - Ao publicar ou atualizar um script pelo painel, a cópia pública é sincronizada. Ao retirar do ar ou arquivar, a cópia pública é removida.
+- A função bloqueia a cópia pública quando detecta uma possível senha, token ou chave fixa no código. Esses scripts continuam disponíveis pelo download autenticado, mas precisam ser revisados antes de receber instalação e atualização por URL.
 - Quem instalou uma cópia antiga pelo método manual precisa instalar novamente uma vez pelo botão novo para registrar o endereço de atualização. A partir daí, o Tampermonkey consulta as versões novas conforme a configuração da extensão.
 - A versão cadastrada deve ser numérica, como `1.0.1` ou `2.6.2`. Antes de publicar, revise o código, o escopo `@match` e as permissões `@grant`. Não inclua credenciais ou dados de pacientes.
 - O Console apenas armazena e distribui os arquivos; ele nunca executa userscripts.
