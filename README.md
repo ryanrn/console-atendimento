@@ -34,6 +34,30 @@ As duas migrations já foram aplicadas no projeto Supabase conectado.
 - Rascunhos e itens arquivados permanecem restritos a administradores ativos pelas políticas RLS.
 - O script também insere três notas históricas referentes a alterações registradas no GitHub em 10/11/2026. O seed evita duplicação em execuções posteriores.
 
+## Biblioteca de scripts Tampermonkey
+
+A aba **Scripts** reúne arquivos `.user.js` revisados pela administração, com descrição, versão, sistemas atendidos e navegadores testados.
+
+Configuração do Supabase aplicada no projeto conectado:
+
+1. `supabase/console-scripts.sql` — tabela `public.console_scripts`, bucket privado `console-scripts` e políticas RLS.
+2. `supabase/console-scripts-filename-fix.sql` — validação da extensão `.user.js`.
+3. `supabase/console-scripts-storage-read-policy.sql` — restringe o Storage a arquivos ligados a scripts publicados; administradores ativos podem ler os arquivos de rascunhos.
+4. `supabase/console-scripts-source-column.sql` — permite anexos iniciais guardados como conteúdo textual protegido por RLS.
+
+Scripts já adicionados e publicados na biblioteca:
+- `Copiar codigo MS (Salesforce)-1.0.user.js`
+- `Abrir Downloads em Blob (visualizar em vez de baixar)-1.0.user.js`
+
+Os dois anexos mantêm o código original, sem modificações. Os downloads desses anexos são gerados a partir do conteúdo preservado no banco; novos uploads feitos pelo painel continuam usando o bucket privado.
+
+- Membros ativos podem consultar e baixar apenas scripts publicados e não arquivados.
+- Administradores ativos podem enviar, editar, publicar, retirar do ar e arquivar scripts.
+- O bucket é privado, limita cada arquivo a 256 KiB e aceita conteúdo JavaScript/texto.
+- O Console não executa os arquivos: eles são distribuídos como download para importação manual no Tampermonkey.
+- O formulário exige `.user.js`, o cabeçalho `==UserScript==`, `@name` e `@match` ou `@include`.
+- Antes de publicar, revise o código, o escopo `@match` e as permissões `@grant`. Não inclua credenciais ou dados de pacientes.
+
 ## Permissões
 
 **Administrador:** gerencia usuários e informações compartilhadas.
