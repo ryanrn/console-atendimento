@@ -1848,7 +1848,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var row={titulo:title,categoria:category,tags:tags,conteudo:content,imagem_path:path,imagem_data:imageData};
       var r=state.editingId?await sb.from("console_respostas").update(row).eq("id",state.editingId).select("id"):await sb.from("console_respostas").insert(row).select("id");
       if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error("permission denied");
-      if(oldPath&&oldPath!==path){var removed=await sb.storage.from(IMAGE_BUCKET).remove([oldPath]);if(removed.error)showToast("A imagem anterior não pôde ser removida do armazenamento.");}
+      if(oldPath&&oldPath!==path){
+        var refs=await sb.from("console_respostas").select("id").eq("imagem_path",oldPath).neq("id",state.editingId).limit(1);
+        if(refs.error)showToast("A imagem anterior foi mantida porque não foi possível verificar outros vínculos.");
+        else if(!refs.data||!refs.data.length){var removed=await sb.storage.from(IMAGE_BUCKET).remove([oldPath]);if(removed.error)showToast("A imagem anterior não pôde ser removida do armazenamento.");}
+      }
       var editing=!!state.editingId;pendingImage=null;resetImagePreview();closeModal("form");await loadRespostas();
       showToast(editing?"Resposta atualizada para toda a equipe":"Resposta criada para toda a equipe");
     }catch(err){if(uploadedPath)await sb.storage.from(IMAGE_BUCKET).remove([uploadedPath]);setError("note-error",friendlyError(err));}
