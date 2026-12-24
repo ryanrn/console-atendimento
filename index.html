@@ -2734,6 +2734,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function scriptById(id){ return state.scripts.filter(function(item){ return item.id === id; })[0] || null; }
   function renderScripts(){
     var admin = isAdmin(); $("scripts-admin-filters").hidden = !admin;
+    $("scripts-admin-filters").querySelectorAll("[data-scripts-filter]").forEach(function(btn){
+      var active = btn.getAttribute("data-scripts-filter") === state.scriptsFilter;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
     var items = state.scripts.slice();
     if (!admin) items = items.filter(function(x){ return x.publicado && !x.arquivado; });
     else if (state.scriptsFilter === "publicados") items = items.filter(function(x){ return x.publicado && !x.arquivado; });
