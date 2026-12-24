@@ -170,16 +170,22 @@
   /* ---------- View bar ---------- */
   .viewbar{ display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
   .tabs{ position:relative; isolation:isolate; display: inline-flex; gap: 2px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; flex-wrap: wrap; }
-  .tabs-indicator{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:8px;background:var(--surface);box-shadow:var(--shadow-sm);pointer-events:none;z-index:0;opacity:0;transform-origin:top left;transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .14s ease}
-  .tabs-indicator.is-visible{opacity:1}
   .tab{
-    position:relative;z-index:1;display: inline-flex; align-items: center; gap: 8px;
-    border: 0; background: transparent; color: var(--text-muted);
-    font-size: 13.5px; font-weight: 600; padding: 8px 14px; border-radius: 9px;
-    transition: color .15s ease;
+    position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:8px;
+    border:0;background:transparent;color:var(--text-muted);
+    font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:9px;
+    transition:color .15s ease;
   }
-  .tab:hover{ color: var(--text); }
-  .tab[aria-selected="true"]{ background: transparent; color: var(--text); box-shadow: none; }
+  .tab::before{
+    content:"";position:absolute;inset:2px 3px;z-index:-1;border-radius:8px;
+    background:var(--surface);box-shadow:var(--shadow-sm);
+    opacity:0;transform:translateY(2px) scale(.985);
+    transition:opacity .16s ease,transform .18s cubic-bezier(.22,1,.36,1);
+    pointer-events:none;
+  }
+  .tab:hover{color:var(--text)}
+  .tab[aria-selected="true"]{background:transparent;color:var(--text);box-shadow:none}
+  .tab[aria-selected="true"]::before{opacity:1;transform:translateY(0) scale(1)}
 
   /* Troca de conteúdo: movimento curto, apenas em transform e opacity. */
   @keyframes consoleViewEnter{from{opacity:0;transform:translate3d(0,4px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
@@ -907,7 +913,6 @@
 
   <div class="viewbar">
     <div class="tabs" role="tablist" aria-label="Seções">
-      <span class="tabs-indicator" id="tabs-indicator" aria-hidden="true"></span>
       <button class="tab" role="tab" id="tab-respostas" aria-selected="true">Respostas prontas <span class="count" id="tab-count-respostas"></span></button>
       <button class="tab" role="tab" id="tab-scripts" aria-selected="false">Scripts</button>
       <button class="tab" role="tab" id="tab-contatos" aria-selected="false">Contatos <span class="count" id="tab-count-contatos"></span></button>
@@ -2809,35 +2814,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   /* ---------- Views ---------- */
   var searchOrigin = "respostas";
-  var tabIndicatorFrame = 0, viewEnterFrame = 0, tabIndicatorObserver = null;
-  function syncTabIndicator(){
-    var nav=document.querySelector(".tabs"),indicator=$("tabs-indicator");
-    if(!nav||!indicator)return;
-    var active=nav.querySelector('.tab[aria-selected="true"]:not([hidden])');
-    if(!active){indicator.classList.remove("is-visible");return;}
-    var navRect=nav.getBoundingClientRect(),tabRect=active.getBoundingClientRect();
-    if(!tabRect.width||!tabRect.height){indicator.classList.remove("is-visible");return;}
-    var insetX=3,insetY=2;
-    var x=tabRect.left-navRect.left-nav.clientLeft+insetX;
-    var y=tabRect.top-navRect.top-nav.clientTop+insetY;
-    var width=Math.max(1,tabRect.width-insetX*2);
-    var height=Math.max(1,tabRect.height-insetY*2);
-    var transform="translate3d("+x+"px,"+y+"px,0) scale("+width+","+height+")";
-    if(!indicator.dataset.positioned){
-      indicator.style.transition="none";
-      indicator.style.transform=transform;
-      indicator.classList.add("is-visible");
-      indicator.dataset.positioned="true";
-      window.requestAnimationFrame(function(){indicator.style.transition="";});
-      return;
-    }
-    indicator.style.transform=transform;
-    indicator.classList.add("is-visible");
-  }
-  function scheduleTabIndicator(){
-    if(tabIndicatorFrame)window.cancelAnimationFrame(tabIndicatorFrame);
-    tabIndicatorFrame=window.requestAnimationFrame(function(){tabIndicatorFrame=0;syncTabIndicator();});
-  }
+  var viewEnterFrame = 0;
   function animateViewEntry(view,previousView){
     if(view===previousView)return;
     var panel=$("view-"+view);
@@ -2874,7 +2851,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     else if (v === "busca" || v === "favoritos"){ renderDiscovery(); if (opts.focus) $("search").focus(); }
     else if (v === "contatos"){ renderContatos(); if (opts.focus) $("search").focus(); }
     else { renderRespostas(); }
-    scheduleTabIndicator();
     animateViewEntry(v,previousView);
     try{ history.replaceState(null, "", "#" + (v === "busca" ? searchOrigin : v)); }catch(e){}
   }
@@ -3298,14 +3274,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   /* ---------- Events ---------- */
   function wire(){
-    window.addEventListener("resize",scheduleTabIndicator,{passive:true});
-    if(window.ResizeObserver){
-      tabIndicatorObserver=new window.ResizeObserver(scheduleTabIndicator);
-      var tabsContainer=document.querySelector(".tabs");
-      if(tabsContainer)tabIndicatorObserver.observe(tabsContainer);
-      document.querySelectorAll(".tabs .tab").forEach(function(tab){tabIndicatorObserver.observe(tab);});
-    }
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(scheduleTabIndicator).catch(function(){});
     $("holiday-toggle").addEventListener("click",function(){
       setHolidayTheme(!holidayEnabled,true);
       showToast(holidayEnabled?"Tema de Natal ativado":"Tema de Natal desativado");
