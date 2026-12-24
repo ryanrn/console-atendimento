@@ -26,7 +26,7 @@ create table if not exists public.console_scripts (
   constraint console_scripts_versao_check
     check (char_length(btrim(versao)) between 1 and 32),
   constraint console_scripts_arquivo_check
-    check (arquivo_nome ~* '\\.user\\.js$'),
+    check (arquivo_nome ~* '[.]user[.]js$'),
   constraint console_scripts_path_check
     check (storage_path like 'scripts/%'),
   constraint console_scripts_tamanho_check
