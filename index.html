@@ -2967,6 +2967,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var statusClass = x.arquivado ? "archived" : (x.publicado ? "published" : "draft");
       var browsers = (x.navegadores||[]).map(function(b){return '<span class="script-browser-tag">'+escapeHtml(b)+'</span>';}).join("");
       var tags = (x.tags||[]).map(function(t){return '<span class="script-tag">'+escapeHtml(t)+'</span>';}).join("");
+      var reportAction = x.publicado && !x.arquivado ? '<button class="btn btn-sm" type="button" data-script-action="sinalizar" data-script-id="'+escapeHtml(x.id)+'">Sinalizar</button>' : "";
       var actions = admin ? '<div class="script-admin-actions"><button class="btn btn-sm" type="button" data-script-action="editar" data-script-id="'+escapeHtml(x.id)+'">Editar</button>' +
         (x.arquivado ? '<button class="btn btn-sm" type="button" data-script-action="restaurar" data-script-id="'+escapeHtml(x.id)+'">Restaurar</button>' :
         '<button class="btn btn-sm" type="button" data-script-action="'+(x.publicado?'retirar':'publicar')+'" data-script-id="'+escapeHtml(x.id)+'">'+(x.publicado?'Retirar do ar':'Publicar')+'</button><button class="btn btn-sm" type="button" data-script-action="arquivar" data-script-id="'+escapeHtml(x.id)+'">Arquivar</button>')+'</div>' : "";
@@ -2976,7 +2977,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         (x.sistemas?'<p class="script-target"><span>FUNCIONA EM</span>'+escapeHtml(x.sistemas)+'</p>':'')+
         '<div class="script-browser-tags">'+browsers+'</div>'+(tags?'<div class="script-tags">'+tags+'</div>':'')+
         (x.observacoes?'<p class="script-notes"><strong>Observação:</strong> '+escapeHtml(x.observacoes)+'</p>':'')+
-        '<div class="script-card-footer"><span class="script-file-name">'+escapeHtml(x.arquivo_nome)+'</span><div class="script-card-download-actions"><button class="btn btn-sm" type="button" data-script-action="sinalizar" data-script-id="'+escapeHtml(x.id)+'">Sinalizar</button><button class="btn btn-primary btn-sm" type="button" data-script-action="baixar" data-script-id="'+escapeHtml(x.id)+'">Baixar .user.js</button></div></div>'+actions+'</article>';
+        '<div class="script-card-footer"><span class="script-file-name">'+escapeHtml(x.arquivo_nome)+'</span><div class="script-card-download-actions">'+reportAction+'<button class="btn btn-primary btn-sm" type="button" data-script-action="baixar" data-script-id="'+escapeHtml(x.id)+'">Baixar .user.js</button></div></div>'+actions+'</article>';
     }).join("");
   }
   async function loadScripts(force){
@@ -3200,7 +3201,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   async function openSignalItem(item){
     if(!isAdmin()||!item)return;
-    if(item.tipo_item==="resposta"){setView("respostas");openDetail(item.item_id);return;}
+    if(item.tipo_item==="resposta"){
+      var response=findResposta(item.item_id);
+      if(!response){showToast("Esta resposta já não está disponível.");return;}
+      setView("respostas");openDetail(item.item_id);return;
+    }
     state.scriptsFilter="todos";state.scriptsQuery="";$("scripts-search").value="";setView("scripts");await loadScripts(true);
     var card=document.querySelector('[data-script-card-id="'+item.item_id+'"]');
     if(card){card.scrollIntoView({behavior:"smooth",block:"center"});card.classList.add("signal-target-highlight");setTimeout(function(){card.classList.remove("signal-target-highlight");},1500);}
