@@ -20,6 +20,10 @@ Sistema web desenvolvido para facilitar a rotina da equipe de suporte, centraliz
 - Supabase — banco de dados e autenticação
 - Vercel — hospedagem
 
+## Imagens nas respostas
+
+O armazenamento das imagens ilustrativas é configurado por `supabase/imagens-respostas.sql`. O bucket privado `console-respostas` entrega os arquivos a membros ativos. Imagens pequenas também podem ser vinculadas no campo `imagem_data`, que acompanha a linha protegida pela mesma RLS das respostas.
+
 ## Patch Notes
 
 A tabela `public.console_atualizacoes` armazena o histórico de versões. A configuração está dividida em duas migrations, que devem ser aplicadas nesta ordem:
