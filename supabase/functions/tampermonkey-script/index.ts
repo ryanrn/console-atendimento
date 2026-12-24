@@ -151,6 +151,13 @@ async function sourceFor(script: {
   return await data.text();
 }
 
+function containsHardcodedCredential(source: string) {
+  const assignment = /(^|[^\\w])[\\w]*(?:senha|password|passwd|pass|pwd|secret|token|api[_-]?key)[\\w]*\\s*[:=]\\s*(["'`])(?=[^"'`\\r\\n]{6,})[^"'`\\r\\n]+\\2/im;
+  const credentialLabel = /(?:senha|password)[^\\r\\n]{0,80}(["'`])(?=[^"'`\\r\\n]{6,})[^"'`\\r\\n]+\\1/i;
+  const knownToken = /\\b(?:sk_live_|sk_test_|ghp_|github_pat_|xox[baprs]-)[A-Za-z0-9_-]{10,}\\b|(?:^|[^A-Za-z0-9_-])eyJ[A-Za-z0-9_-]{12,}\\.[A-Za-z0-9_-]{12,}\\.[A-Za-z0-9_-]{12,}(?:$|[^A-Za-z0-9_-])/i;
+  return assignment.test(source) || credentialLabel.test(source) || knownToken.test(source);
+}
+
 async function syncPublishedScript(id: string) {
   const script = await loadScript(id);
   if (!script || !script.distribution_token) throw new Error("Script não encontrado.");
@@ -173,6 +180,9 @@ async function syncPublishedScript(id: string) {
   const source = await sourceFor(script);
   if (!source || new TextEncoder().encode(source).byteLength > MAX_SCRIPT_BYTES) {
     throw new Error("O conteúdo do script está indisponível ou excede o limite de 256 KB.");
+  }
+  if (containsHardcodedCredential(source)) {
+    throw new Error("Instalação por URL bloqueada: este script contém uma possível credencial fixa. Remova a senha, token ou chave do código e publique uma nova versão. O download manual autenticado continua disponível.");
   }
 
   const stableUrl = distributionUrl(path);
