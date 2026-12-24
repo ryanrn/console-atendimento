@@ -75,6 +75,14 @@ Os dois anexos mantêm o código original, sem modificações. Os downloads dess
 - O formulário exige `.user.js`, o cabeçalho `==UserScript==`, `@name` e `@match` ou `@include`.
 - Antes de publicar, revise o código, o escopo `@match` e as permissões `@grant`. Não inclua credenciais ou dados de pacientes.
 
+## Atualização automática do Console
+
+O Console verifica a versão publicada em `/version.json` a cada 60 segundos enquanto há uma sessão ativa. Quando encontra uma versão diferente, exibe um aviso e atualiza automaticamente assim que não houver edição, painel aberto, ação em andamento ou anotação pendente de sincronização. O botão **Atualizar agora** permite antecipar a atualização quando a tela estiver segura.
+
+**Checklist obrigatório de publicação:** mantenha o valor de `version` em `version.json` igual ao conteúdo de `<meta name="console-version">` no `index.html`. Incremente os dois valores em todo deploy que altere a aplicação. O `vercel.json` desativa o cache do documento principal e do arquivo de versão para que a verificação receba os dados publicados mais recentes.
+
+Na primeira publicação desse mecanismo, quem já estiver com uma sessão antiga aberta precisará atualizar a página uma vez para carregar o verificador. Depois disso, as próximas versões serão detectadas automaticamente.
+
 ## Permissões
 
 **Administrador:** gerencia usuários e informações compartilhadas.
