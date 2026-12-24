@@ -99,11 +99,11 @@
   .holiday-flake.is-dot{background:rgba(236,244,252,.72);box-shadow:0 0 7px rgba(226,237,248,.24)}
   .holiday-flake.is-snowflake{display:flex;align-items:center;justify-content:center;background:transparent;border-radius:0;box-shadow:none;font-size:var(--snow-size);line-height:1;text-shadow:0 0 6px rgba(226,237,248,.32)}
   @keyframes holidaySnowFall{0%{transform:translate3d(0,-4vh,0);opacity:0}12%{opacity:.48}88%{opacity:.34}100%{transform:translate3d(var(--snow-drift),105vh,0);opacity:0}}
-  .holiday-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 11px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text-muted);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .holiday-toggle{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;min-width:42px;padding:8px;border:1px solid var(--border);border-radius:11px;background:var(--surface);color:var(--text-muted);font-family:inherit;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
   .holiday-toggle:hover{background:var(--surface-2);border-color:#526173;color:var(--text)}
   .holiday-toggle[aria-pressed="true"]{background:var(--surface-2);border-color:#465466;color:var(--text)}
   .holiday-toggle svg{display:block;flex:none}
-  @media(max-width:600px){.holiday-toggle{width:42px;padding:8px}.holiday-toggle-label{display:none}}
+  @media(max-width:600px){.holiday-toggle{width:42px;padding:8px}}
   @media(prefers-reduced-motion:reduce){#holiday-snow{display:none!important}}
 
   /* ---------- Auth screens ---------- */
@@ -892,9 +892,8 @@
       <input id="search" type="text" placeholder="Pesquisar respostas, contatos e links…" autocomplete="off" aria-label="Pesquisar em todo o console">
       <span class="kbd-hint mono">/</span>
     </div>
-    <button class="holiday-toggle" id="holiday-toggle" type="button" aria-pressed="true" aria-label="Desativar tema de Natal" title="Desativar tema de Natal">
+    <button class="holiday-toggle" id="holiday-toggle" type="button" aria-pressed="true" aria-label="Desativar neve" title="Desativar neve">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><path d="M4.2 15.1c.4-4.4 4.2-8.6 10.1-10.6 1.8 4.5 1.8 8.1.5 11.3-3.7-.9-7.2-1.1-10.6-.7Z" fill="#C85D68"/><path d="M3.1 15.1c4.4-1.1 9.1-.8 13.8.6l-1.1 3.2c-4.6-1.2-8.7-1.3-13.5-.2Z" fill="#F2F4F7"/><circle cx="14.7" cy="4.1" r="2.5" fill="#F2F4F7"/></svg>
-      <span class="holiday-toggle-label">Natal</span>
     </button>
     <button class="btn btn-primary" id="btn-new" hidden>
       <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M7.5 2v11M2 7.5h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -1531,7 +1530,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     document.body.classList.toggle("holiday-theme",holidayEnabled);
     var button=$("holiday-toggle");
     if(button){
-      var label=holidayEnabled?"Desativar tema de Natal":"Ativar tema de Natal";
+      var label=holidayEnabled?"Desativar neve":"Ativar neve";
       button.setAttribute("aria-pressed",String(holidayEnabled));
       button.setAttribute("aria-label",label);
       button.title=label;
