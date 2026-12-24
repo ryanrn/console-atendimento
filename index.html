@@ -3438,6 +3438,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function openModal(name){ $(MODALS[name]).classList.add("show"); syncOverlay(); }
   function closeModal(name){
     $(MODALS[name]).classList.remove("show"); syncOverlay();
+    if(name==="report")state.reportTarget=null;
     if (name === "form" && state.view === "bloco" && lastFocus === $("pad-text")) $("pad-text").focus();
   }
   function openModalNames(){ return Object.keys(MODALS).filter(function(k){ return $(MODALS[k]).classList.contains("show"); }); }
