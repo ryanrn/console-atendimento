@@ -1391,8 +1391,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   async function renderAnswerImage(n){
     var seq=++imageRequestId,box=$("drawer-image");box.hidden=true;box.innerHTML="";
-    if(!n.imagePath)return;
-    try{var url=await imageSignedUrl(n.imagePath);if(seq!==imageRequestId||state.selectedId!==n.id)return;
+    if(!n.imagePath&&!n.imageData)return;
+    try{var url=n.imageData||await imageSignedUrl(n.imagePath);if(seq!==imageRequestId||state.selectedId!==n.id)return;
       box.innerHTML='<p style="font-size:12px;margin-bottom:8px">Imagem de referência · apenas visualização</p><a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer"><img alt="Imagem ilustrativa" style="max-width:100%;max-height:340px;object-fit:contain;border-radius:8px" src="'+escapeHtml(url)+'"></a>';box.hidden=false;
     }catch(err){if(seq===imageRequestId)showToast("Não foi possível carregar a imagem.");}
   }
@@ -1407,8 +1407,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if(!blob||blob.size>1048576)throw new Error("Imagem muito grande após otimização.");return blob;
     }finally{URL.revokeObjectURL(url);}
   }
-  function resetImageForm(path){
-    pendingImage=null;removeImage=false;resetImagePreview();$("f-image").value="";$("f-image-preview").hidden=true;$("f-image-preview").innerHTML="";$("f-image-remove").hidden=!path;
+  function resetImageForm(path,imageData){
+    pendingImage=null;removeImage=false;resetImagePreview();$("f-image").value="";$("f-image-preview").hidden=true;$("f-image-preview").innerHTML="";$("f-image-remove").hidden=!(path||imageData);
+    if(imageData){imagePreview(imageData);return;}
     if(path)imageSignedUrl(path).then(function(url){if($("form-modal-wrap").classList.contains("show")&&!pendingImage&&!removeImage)imagePreview(url);}).catch(function(){});
   }
   /* ================= State ================= */
@@ -1689,10 +1690,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   /* ---------- Respostas ---------- */
   async function loadRespostas(){
-    var r = await sb.from("console_respostas").select("id, titulo, categoria, tags, conteudo, imagem_path, atualizado_em").order("atualizado_em", { ascending: false });
+    var r = await sb.from("console_respostas").select("id, titulo, categoria, tags, conteudo, imagem_path, imagem_data, atualizado_em").order("atualizado_em", { ascending: false });
     if (r.error){ showToast(friendlyError(r.error, "Não foi possível carregar as respostas")); return; }
     state.respostas = (r.data || []).map(function(x){
-      return { id: x.id, title: x.titulo, category: x.categoria, tags: x.tags || [], content: x.conteudo, imagePath: x.imagem_path || null, updated: x.atualizado_em };
+      return { id: x.id, title: x.titulo, category: x.categoria, tags: x.tags || [], content: x.conteudo, imagePath: x.imagem_path || null, imageData: x.imagem_data || null, updated: x.atualizado_em };
     });
     state.lastRespostasFetch = Date.now();
     if (state.view === "respostas") renderRespostas(); else if (state.view === "busca" || state.view === "favoritos") renderDiscovery(); else updateTabCounts();
@@ -1825,7 +1826,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     $("f-title").value = n ? n.title : "";
     $("f-tags").value = n && n.tags ? n.tags.join(", ") : "";
     $("f-content").value = n ? n.content : ((prefill && prefill.content) || "");
-    resetImageForm(n && n.imagePath);
+    resetImageForm(n && n.imagePath, n && n.imageData);
     populateCategorySelect(n ? n.category : null);
     $("f-new-category").value = ""; $("f-new-category").classList.remove("show");
     openModal("form");
@@ -1838,13 +1839,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if(!title){setError("note-error","Informe um título.");return;}if(!content.trim()){setError("note-error","Escreva o texto da resposta.");return;}if(!category)category="Sem categoria";
     var btn=$("form-save"),uploadedPath=null;busy(btn,true,"Salvando…");
     try{
-      var old=state.editingId?findResposta(state.editingId):null,oldPath=old&&old.imagePath,path=removeImage?null:(oldPath||null);
+      var old=state.editingId?findResposta(state.editingId):null,oldPath=old&&old.imagePath,oldImageData=old&&old.imageData,path=removeImage?null:(oldPath||null),imageData=removeImage?null:(oldImageData||null);
       if(pendingImage){
         var blob=await optimizeImage(pendingImage);
         uploadedPath=state.session.user.id+"/"+crypto.randomUUID()+".webp";
-        var up=await sb.storage.from(IMAGE_BUCKET).upload(uploadedPath,blob,{contentType:"image/webp",upsert:false});if(up.error)throw up.error;path=uploadedPath;
+        var up=await sb.storage.from(IMAGE_BUCKET).upload(uploadedPath,blob,{contentType:"image/webp",upsert:false});if(up.error)throw up.error;path=uploadedPath;imageData=null;
       }
-      var row={titulo:title,categoria:category,tags:tags,conteudo:content,imagem_path:path};
+      var row={titulo:title,categoria:category,tags:tags,conteudo:content,imagem_path:path,imagem_data:imageData};
       var r=state.editingId?await sb.from("console_respostas").update(row).eq("id",state.editingId).select("id"):await sb.from("console_respostas").insert(row).select("id");
       if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error("permission denied");
       if(oldPath&&oldPath!==path){var removed=await sb.storage.from(IMAGE_BUCKET).remove([oldPath]);if(removed.error)showToast("A imagem anterior não pôde ser removida do armazenamento.");}
