@@ -28,9 +28,9 @@
     --shadow: 0 14px 36px rgba(0,0,0,0.36);
     --shadow-sm: 0 2px 10px rgba(0,0,0,0.26);
     --radius: 14px;
-    --cat-sat: 50%;
-    --cat-light: 70%;
-    --cat-bg-alpha: 0.14;
+    --cat-sat: 68%;
+    --cat-light: 72%;
+    --cat-bg-alpha: 0.16;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
@@ -41,7 +41,7 @@
       --warn: #E0B865; --warn-soft: rgba(224,184,101,0.14);
       --rule: rgba(110,168,245,0.09);
       --shadow: 0 14px 36px rgba(0,0,0,0.35); --shadow-sm: 0 2px 10px rgba(0,0,0,0.25);
-      --cat-sat: 46%; --cat-light: 68%; --cat-bg-alpha: 0.16;
+      --cat-sat: 68%; --cat-light: 72%; --cat-bg-alpha: 0.16;
     }
   }
   :root[data-theme="dark"]{
@@ -52,7 +52,7 @@
     --warn: #E0B865; --warn-soft: rgba(224,184,101,0.14);
     --rule: rgba(110,168,245,0.09);
     --shadow: 0 14px 36px rgba(0,0,0,0.35); --shadow-sm: 0 2px 10px rgba(0,0,0,0.25);
-    --cat-sat: 46%; --cat-light: 68%; --cat-bg-alpha: 0.16;
+    --cat-sat: 68%; --cat-light: 72%; --cat-bg-alpha: 0.16;
   }
 
   *{ box-sizing: border-box; }
@@ -1203,9 +1203,19 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   var DRAFT_PREFIX = "console-equipe-rascunho-";
   var VIEW_KEY = "console-equipe-view";
 
+  // Cor pertence somente à identificação visual da categoria, não ao tema da interface.
   var CATEGORY_HUES = {
-    "Cadastro & Senha": 214, "Pré Cadastro": 224, "Exames": 205, "Dependentes": 236, "Telemedicina": 218,
-    "Goiânia": 230, "LGPD & Políticas": 242, "Contatos & Agendamento": 210, "Acesso & Login": 222, "Scripts Padrão": 0
+    "Cadastro & Senha": 43,
+    "Pré Cadastro": 326,
+    "Exames": 207,
+    "Dependentes": 334,
+    "Telemedicina": 268,
+    "Goiânia": 19,
+    "LGPD & Políticas": 145,
+    "Contatos & Agendamento": 187,
+    "Acesso & Login": 157,
+    "Scripts Padrão": 0,
+    "Problemas/Erros": 8
   };
   var CATEGORY_ORDER = Object.keys(CATEGORY_HUES);
   var HUE_LC = {};
@@ -1275,7 +1285,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     });
   }
   function hashHue(str){ var h = 0; for (var i = 0; i < str.length; i++){ h = (h * 31 + str.charCodeAt(i)) >>> 0; } return h % 360; }
-  function hueFor(cat){ var k = String(cat).toLowerCase(); return Object.prototype.hasOwnProperty.call(HUE_LC, k) ? HUE_LC[k] : 205 + (hashHue(String(cat)) % 38); }
+  function hueFor(cat){ var k = String(cat).toLowerCase(); return Object.prototype.hasOwnProperty.call(HUE_LC, k) ? HUE_LC[k] : hashHue(String(cat)); }
   function isNeutral(cat){ return String(cat).toLowerCase() === "scripts padrão"; }
   function pad2(n){ return (n < 10 ? "0" : "") + n; }
   function localIso(d){ d = d || new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
