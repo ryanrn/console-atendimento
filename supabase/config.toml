@@ -1,0 +1,7 @@
+project_id = "snjqpfucpkxvkeaatdrq"
+
+[functions.tampermonkey-script]
+verify_jwt = false
+
+[functions.console-admin]
+verify_jwt = false
