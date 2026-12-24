@@ -61,6 +61,7 @@ Configuração do Supabase aplicada no projeto conectado:
 2. `supabase/console-scripts-filename-fix.sql` — validação da extensão `.user.js`.
 3. `supabase/console-scripts-storage-read-policy.sql` — restringe o Storage a arquivos ligados a scripts publicados; administradores ativos podem ler os arquivos de rascunhos.
 4. `supabase/console-scripts-source-column.sql` — permite anexos iniciais guardados como conteúdo textual protegido por RLS.
+5. `supabase/console-scripts-distribution.sql` — cria tokens individuais para os endereços estáveis de instalação e atualização.
 
 Scripts já adicionados e publicados na biblioteca:
 - `Copiar codigo MS (Salesforce)-1.0.user.js`
@@ -71,7 +72,11 @@ Os dois anexos mantêm o código original, sem modificações. Os downloads dess
 - Membros ativos podem consultar e baixar apenas scripts publicados e não arquivados.
 - Administradores ativos podem enviar, editar, publicar, retirar do ar e arquivar scripts.
 - O bucket é privado, limita cada arquivo a 256 KiB e aceita conteúdo JavaScript/texto.
-- O Console não executa os arquivos: eles são distribuídos como download para importação manual no Tampermonkey.
+- O Console não executa os arquivos: ele os distribui para instalação no Tampermonkey, mantendo o download manual como alternativa.
+- O botão **Instalar no Tampermonkey** abre diretamente o instalador do navegador. A pessoa confirma a instalação na extensão; não há instalação silenciosa.
+- A URL de instalação e atualização é individual e estável por script. O código servido recebe `@version`, `@updateURL` e `@downloadURL` automaticamente, sem alterar o arquivo original guardado.
+- A URL pública só entrega o script enquanto ele estiver publicado e não arquivado. O endpoint valida o token individual e consulta o bucket privado; o bucket não é tornado público.
+- Para receber novas versões pelo mesmo endereço, o colaborador precisa instalar o script pelo novo botão uma vez. Depois, o Tampermonkey verifica atualizações conforme a configuração da extensão.
 - O formulário exige `.user.js`, o cabeçalho `==UserScript==`, `@name` e `@match` ou `@include`.
 - Antes de publicar, revise o código, o escopo `@match` e as permissões `@grant`. Não inclua credenciais ou dados de pacientes.
 
