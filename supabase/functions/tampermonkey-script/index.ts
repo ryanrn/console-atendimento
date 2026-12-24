@@ -119,6 +119,9 @@ async function createInstallLink(req: Request) {
   } catch {
     return json({ error: "Requisição inválida." }, 400);
   }
+  if (body.action !== "install-link") {
+    return json({ error: "Ação não permitida." }, 400);
+  }
 
   const id = String(body.id || "").trim();
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
@@ -203,7 +206,8 @@ Deno.serve(async (req: Request) => {
   const route = segments.slice(functionIndex + 1);
 
   try {
-    if (req.method === "POST" && route.length === 1 && route[0] === "install-link") {
+    // supabase.functions.invoke('tampermonkey-script') envia POST para a raiz da função.
+    if (req.method === "POST" && route.length === 0) {
       return await createInstallLink(req);
     }
 
