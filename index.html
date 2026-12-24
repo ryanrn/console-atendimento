@@ -170,7 +170,7 @@
   /* ---------- View bar ---------- */
   .viewbar{ display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
   .tabs{ position:relative; isolation:isolate; display: inline-flex; gap: 2px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; flex-wrap: wrap; }
-  .tabs-indicator{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:9px;background:var(--surface);box-shadow:var(--shadow-sm);pointer-events:none;z-index:0;opacity:0;transform-origin:top left;transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .14s ease}
+  .tabs-indicator{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:8px;background:var(--surface);box-shadow:var(--shadow-sm);pointer-events:none;z-index:0;opacity:0;transform-origin:top left;transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .14s ease}
   .tabs-indicator.is-visible{opacity:1}
   .tab{
     position:relative;z-index:1;display: inline-flex; align-items: center; gap: 8px;
@@ -2817,9 +2817,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if(!active){indicator.classList.remove("is-visible");return;}
     var navRect=nav.getBoundingClientRect(),tabRect=active.getBoundingClientRect();
     if(!tabRect.width||!tabRect.height){indicator.classList.remove("is-visible");return;}
-    var x=tabRect.left-navRect.left-nav.clientLeft;
-    var y=tabRect.top-navRect.top-nav.clientTop;
-    var transform="translate3d("+x+"px,"+y+"px,0) scale("+tabRect.width+","+tabRect.height+")";
+    var insetX=3,insetY=2;
+    var x=tabRect.left-navRect.left-nav.clientLeft+insetX;
+    var y=tabRect.top-navRect.top-nav.clientTop+insetY;
+    var width=Math.max(1,tabRect.width-insetX*2);
+    var height=Math.max(1,tabRect.height-insetY*2);
+    var transform="translate3d("+x+"px,"+y+"px,0) scale("+width+","+height+")";
     if(!indicator.dataset.positioned){
       indicator.style.transition="none";
       indicator.style.transform=transform;
