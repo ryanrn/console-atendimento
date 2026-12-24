@@ -726,7 +726,22 @@
   .scripts-guide-step h4{font-size:13px;font-weight:600;margin:0 0 7px}.scripts-guide-step p{font-size:12px;line-height:1.65;color:var(--text-muted);margin:0 0 7px}
   .scripts-guide-step ol{margin:8px 0 9px;padding-left:18px}.scripts-guide-step li{font-size:12px;line-height:1.65;color:var(--text-muted);padding-left:3px;margin:3px 0}
   .scripts-guide-step code,.scripts-safety code{font:500 10.5px "JetBrains Mono",monospace;color:var(--accent-strong);background:var(--surface-2);border:1px solid var(--border);padding:2px 5px;border-radius:3px;white-space:nowrap}
-  .scripts-guide-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}.scripts-step-note{padding:8px 10px;margin-top:9px!important;border-left:2px solid var(--accent);background:var(--accent-soft);color:var(--text-muted)}
+  .scripts-guide-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+  /* Links externos do guia: cinza claro, sem competir com a cor de destaque do Console. */
+  .scripts-guide-links a.btn{
+    color:#D2D9E2;
+    background:#202A36;
+    border-color:#3A4655;
+  }
+  .scripts-guide-links a.btn:hover:not(:disabled){
+    color:#F4F7FB;
+    background:#293544;
+    border-color:#68788C;
+  }
+  .scripts-guide-links a.btn:focus-visible{
+    outline:2px solid #8797AA;
+    outline-offset:2px;
+  }.scripts-step-note{padding:8px 10px;margin-top:9px!important;border-left:2px solid var(--accent);background:var(--accent-soft);color:var(--text-muted)}
   .scripts-safety{display:grid;grid-template-columns:22px 1fr;gap:11px;align-items:start;padding:14px 15px;margin-top:18px;background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:8px}
   .scripts-safety-mark{width:20px;height:20px;display:grid;place-items:center;border:1px solid var(--warn);border-radius:50%;font:700 11px "JetBrains Mono",monospace;color:var(--warn)}
   .scripts-safety p{font-size:11.5px;line-height:1.6;color:var(--text-muted);margin:0}.scripts-safety strong{color:var(--text)}
