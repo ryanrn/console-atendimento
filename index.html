@@ -973,9 +973,8 @@
         <article class="scripts-guide-step">
           <span class="scripts-step-number">02</span><div>
             <h4>Autorize a execução de userscripts</h4>
-            <p><strong>Chrome 138 ou superior:</strong> abra <code>chrome://extensions</code>, entre em <em>Detalhes</em> do Tampermonkey e ative <em>Permitir scripts do usuário</em>, quando disponível.</p>
-            <p><strong>Chrome anterior ao 138:</strong> acesse <code>chrome://extensions</code> e ative <em>Modo do desenvolvedor</em> no canto superior direito.</p>
-            <p><strong>Edge:</strong> acesse <code>edge://extensions</code> e habilite <em>Modo de desenvolvedor</em>. Se os detalhes do Tampermonkey mostrarem <em>Permitir scripts do usuário</em>, habilite essa opção também.</p>
+            <p><strong>Chrome e Edge atuais:</strong> abra <code>chrome://extensions</code> ou <code>edge://extensions</code>, entre em <em>Detalhes</em> do Tampermonkey e ative <em>Permitir scripts do usuário</em>, se essa opção estiver disponível.</p>
+            <p><strong>Se a opção não aparecer:</strong> volte à página de extensões e habilite <em>Modo de desenvolvedor</em> no canto superior direito. No Chrome, versões anteriores à 138 usam esse modo para liberar userscripts.</p>
             <p class="scripts-step-note">Essa autorização é necessária para executar os scripts. Em computadores gerenciados pela empresa, a opção pode estar bloqueada por política de TI.</p>
           </div>
         </article>
@@ -990,12 +989,13 @@
             <h4>Importe o arquivo no Tampermonkey</h4>
             <ol>
               <li>Clique no ícone do Tampermonkey e abra o <strong>Dashboard</strong>.</li>
-              <li>Acesse a guia <strong>Utilities</strong> (Utilitários).</li>
-              <li>Na seção de importação de arquivo, clique em <strong>Choose File</strong> (Escolher arquivo).</li>
-              <li>Selecione o arquivo <code>.user.js</code> que acabou de baixar.</li>
-              <li>Confira o nome e as permissões exibidas e clique em <strong>Install</strong> (Instalar).</li>
+              <li>Clique em <strong>Create a new script</strong> (Criar novo script).</li>
+              <li>Abra o arquivo baixado <code>.user.js</code> no Bloco de Notas do Windows.</li>
+              <li>No Bloco de Notas, pressione <strong>Ctrl+A</strong> e depois <strong>Ctrl+C</strong>.</li>
+              <li>Volte ao editor do Tampermonkey, apague o modelo que estiver lá e cole o código com <strong>Ctrl+V</strong>.</li>
+              <li>Confira o cabeçalho, o nome e as regras de sites do script. Depois pressione <strong>Ctrl+S</strong> para salvar.</li>
             </ol>
-            <p class="scripts-step-note">Se a guia Utilities não aparecer, altere o Config Mode para Beginner ou Advanced nas configurações do Tampermonkey.</p>
+            <p class="scripts-step-note">O script ficará listado no Dashboard do Tampermonkey. Deixe-o ativado somente se você precisar daquela automação e estiver usando uma página coberta pelo @match.</p>
           </div>
         </article>
       </div>
