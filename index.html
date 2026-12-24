@@ -6,7 +6,7 @@
 <title>Console de Atendimento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
   :root{
     --bg: #EDF1EE;
@@ -613,6 +613,103 @@
   .image-lightbox-close{position:absolute;right:18px;top:14px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(35,35,35,.92);color:#fff;padding:9px 15px;font:inherit;font-weight:600;cursor:pointer}
   .image-lightbox-close:focus-visible{outline:3px solid #a5d8ff;outline-offset:3px}
   @media(max-width:600px){.image-lightbox{padding:60px 10px 15px}.image-lightbox-close{right:10px;top:10px}}
+
+
+/* Login 2.1 — dark editorial / interface operacional */
+.login-auth{
+  display:block;
+  min-height:100vh;
+  padding:clamp(22px,4vw,52px);
+  background:#101512;
+  color:#e6ebe7;
+  font-family:"IBM Plex Sans",sans-serif;
+}
+.login-frame{width:min(1160px,100%);min-height:calc(100vh - clamp(44px,8vw,104px));margin:0 auto;display:flex;flex-direction:column}
+.login-topline{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 20px;border-bottom:1px solid #303b34}
+.login-brand{display:flex;align-items:center;gap:12px}
+.login-brand .brand-mark{width:30px;height:30px;flex:0 0 30px}
+.login-brand-name{font-size:13px;font-weight:600;letter-spacing:.005em;color:#e8eee9}
+.login-brand-caption{display:block;margin-top:2px;font-size:11px;font-weight:400;color:#8e9b92}
+.login-top-meta,.login-bottom{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.075em;text-transform:uppercase;color:#89968d}
+.login-top-meta{display:flex;gap:11px;align-items:center}
+.login-top-meta .dot{color:#6f9a7c}
+.login-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(48px,8vw,118px);flex:1;align-items:center;padding:clamp(48px,8vh,92px) 0}
+.login-updates{max-width:690px}
+.login-section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+.login-kicker,.login-update-count{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:#8ea095}
+.login-update-count{color:#6f9a7c}
+.login-title{font-size:clamp(27px,3.4vw,40px);line-height:1.12;letter-spacing:-.035em;font-weight:500;color:#f0f3f0;margin:0 0 11px}
+.login-subtitle{max-width:500px;color:#9eaaa2;font-size:14px;line-height:1.65;margin:0 0 35px}
+.login-release-list{border-top:1px solid #303b34}
+.login-release-item{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid #303b34}
+.login-release-date{display:block;padding-top:2px;font:500 10px/1.5 "IBM Plex Mono",monospace;letter-spacing:.025em;color:#87948b;white-space:nowrap}
+.login-release-content{min-width:0}
+.login-release-type{display:block;margin:0 0 6px;font:500 9px "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:#80a68d}
+.login-release-item h3{font-size:14px;line-height:1.4;font-weight:500;color:#e2e9e3;margin:0 0 4px}
+.login-release-item p{font-size:12px;line-height:1.55;color:#9aa69d;margin:0}
+.login-release-foot{font-size:11px;line-height:1.5;color:#718077;margin:16px 0 0}
+.login-access{border-left:1px solid #303b34;padding:5px 0 5px clamp(28px,4vw,54px)}
+.login-access-kicker{display:block;margin-bottom:20px;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:#80a68d}
+.login-access h2{font-size:24px;line-height:1.2;font-weight:500;letter-spacing:-.025em;color:#edf1ed;margin:0 0 8px}
+.login-access .lead{font-size:13px;line-height:1.6;color:#9aa69d;margin:0 0 27px}
+.login-access form{display:flex;flex-direction:column;gap:15px}
+.login-access .field label{display:block;margin-bottom:7px;color:#b8c3ba;font-size:12px;font-weight:500}
+.login-access input{width:100%;min-height:43px;padding:10px 12px;border:1px solid #39473e;border-radius:3px;background:#151d18;color:#edf1ed;font:400 13px "IBM Plex Sans",sans-serif;outline:none}
+.login-access input:focus{border-color:#80a68d;box-shadow:0 0 0 2px rgba(128,166,141,.15)}
+.login-access input::placeholder{color:#738078}
+.login-access .btn-primary{min-height:43px;border:1px solid #72947d;border-radius:3px;background:#72947d;color:#101812;font:600 12px "IBM Plex Sans",sans-serif;letter-spacing:.01em}
+.login-access .btn-primary:hover{background:#84a88f;border-color:#84a88f}
+.login-access .auth-foot{margin-top:20px;padding-top:15px;border-top:1px solid #303b34;color:#87948b;font-size:11px;line-height:1.6}
+.login-auth .form-error{color:#efb4ad;background:#3a211f;border:1px solid #603531}
+.login-bottom{display:flex;justify-content:space-between;gap:16px;padding-top:17px;border-top:1px solid #303b34;font-size:9px;color:#69776e}
+@media(max-width:820px){
+  .login-auth{padding:22px 18px}
+  .login-frame{min-height:calc(100vh - 44px)}
+  .login-layout{grid-template-columns:minmax(0,1fr) 310px;gap:32px;padding:54px 0}
+  .login-access{padding-left:27px}
+  .login-release-item{grid-template-columns:92px minmax(0,1fr);gap:12px}
+}
+@media(max-width:640px){
+  .login-auth{padding:18px 16px}
+  .login-topline{align-items:flex-start;padding-bottom:15px}
+  .login-top-meta{font-size:9px;text-align:right;justify-content:flex-end;flex-wrap:wrap;gap:5px}
+  .login-layout{display:flex;flex-direction:column;align-items:stretch;gap:38px;padding:38px 0}
+  .login-access{order:-1;border-left:0;border-bottom:1px solid #303b34;padding:0 0 31px}
+  .login-access-kicker{margin-bottom:12px}
+  .login-access h2{font-size:22px}
+  .login-access .lead{margin-bottom:19px}
+  .login-updates{max-width:none}
+  .login-title{font-size:29px}
+  .login-subtitle{font-size:13px;margin-bottom:24px}
+  .login-release-item{grid-template-columns:94px minmax(0,1fr);gap:12px;padding:15px 0}
+  .login-bottom{font-size:8px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference){
+  .login-access input,.login-access .btn-primary{transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
+}
+  /* ---------- Gestão de atualizações ---------- */
+  .updates-admin-heading{margin-bottom:18px}
+  .updates-admin-filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+  .updates-admin-filters .active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-strong)}
+  .updates-editor{border:1px solid var(--border);background:var(--surface);padding:18px;margin:0 0 20px;border-radius:var(--radius)}
+  .updates-editor-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+  .updates-editor-heading h3{font-size:16px;margin:4px 0 0}
+  .updates-overline{font:600 10px "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--text-muted);text-transform:uppercase}
+  .updates-form-grid{display:grid;grid-template-columns:minmax(120px,.32fr) minmax(180px,.68fr);gap:13px}
+  .updates-field-wide{grid-column:1/-1}
+  .updates-form-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+  .updates-admin-list{display:flex;flex-direction:column}
+  .updates-admin-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;padding:17px 0;border-bottom:1px solid var(--border);align-items:center}
+  .updates-admin-copy{min-width:0}
+  .updates-admin-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:7px;font-size:10px;color:var(--text-muted)}
+  .updates-version{font:600 10px "JetBrains Mono",monospace;color:var(--text)}
+  .updates-status{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.045em;padding:3px 7px;border-radius:4px;background:var(--surface-2);color:var(--text-muted)}
+  .updates-status.published{background:var(--accent-soft);color:var(--accent-strong)}
+  .updates-status.archived{background:var(--danger-soft);color:var(--danger)}
+  .updates-admin-copy h3{font-size:14px;margin:0 0 4px}
+  .updates-admin-copy p{font-size:12px;color:var(--text-muted);line-height:1.55;margin:0;white-space:normal}
+  .updates-admin-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  @media(max-width:760px){.updates-admin-row{grid-template-columns:1fr}.updates-admin-actions{justify-content:flex-start}.updates-form-grid{grid-template-columns:1fr}.updates-field-wide{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -638,18 +735,41 @@
 </div>
 
 <!-- ============ Login ============ -->
-<div class="auth" id="screen-login" hidden>
-  <div class="auth-card">
-    <div class="brand"><div class="brand-mark" aria-hidden="true"></div><div class="brand-text"><h1>Console de Atendimento</h1><span>Respostas, contatos e bloco de notas</span></div></div>
-    <h2>Entrar</h2>
-    <p class="lead">Use o e-mail cadastrado pelo administrador da equipe.</p>
-    <form id="login-form" novalidate>
-      <div class="form-error" id="login-error" role="alert"></div>
-      <div class="field"><label for="login-email">E-mail</label><input type="email" id="login-email" autocomplete="username" required></div>
-      <div class="field"><label for="login-pass">Senha</label><input type="password" id="login-pass" autocomplete="current-password" required></div>
-      <button type="submit" class="btn btn-primary btn-block" id="login-submit">Entrar</button>
-    </form>
-    <div class="auth-foot">Esqueceu a senha ou ainda não tem acesso? Peça a um administrador da equipe — ele gera uma senha provisória para você.</div>
+<div class="auth login-auth" id="screen-login" hidden>
+  <div class="login-frame">
+    <header class="login-topline">
+      <div class="login-brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div><div class="login-brand-name">Console de Atendimento</div><span class="login-brand-caption">Suporte Digital</span></div>
+      </div>
+      <div class="login-top-meta"><span>Ambiente interno</span><span class="dot">/</span><span>Acesso restrito</span></div>
+    </header>
+    <main class="login-layout">
+      <section class="login-updates" aria-labelledby="login-welcome">
+        <div class="login-section-head">
+          <span class="login-kicker">Registro de versões</span>
+          <span class="login-update-count" id="login-update-count">Carregando</span>
+        </div>
+        <h1 class="login-title" id="login-welcome">Atualizações recentes</h1>
+        <p class="login-subtitle">Acompanhe os ajustes e recursos adicionados ao Console de Atendimento.</p>
+        <div class="login-release-list" id="login-release-list" aria-live="polite">
+          <p class="login-release-foot">Carregando atualizações…</p>
+        </div>
+      </section>
+      <aside class="login-access" aria-labelledby="login-heading">
+        <span class="login-access-kicker">Acesso interno</span>
+        <h2 id="login-heading">Entrar no console</h2>
+        <p class="lead">Utilize seu acesso individual para continuar.</p>
+        <form id="login-form" novalidate>
+          <div class="form-error" id="login-error" role="alert"></div>
+          <div class="field"><label for="login-email">E-mail</label><input type="email" id="login-email" autocomplete="username" required></div>
+          <div class="field"><label for="login-pass">Senha</label><input type="password" id="login-pass" autocomplete="current-password" required></div>
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit">Entrar</button>
+        </form>
+        <div class="auth-foot">Precisa de acesso ou esqueceu sua senha? Solicite uma senha provisória a um administrador da equipe.</div>
+      </aside>
+    </main>
+    <footer class="login-bottom"><span>Console de Atendimento</span><span>Suporte Digital · Uso interno</span></footer>
   </div>
 </div>
 
@@ -703,6 +823,7 @@
       <button class="tab" role="tab" id="tab-contatos" aria-selected="false">Contatos <span class="count" id="tab-count-contatos"></span></button>
       <button class="tab" role="tab" id="tab-bloco" aria-selected="false">Bloco de notas <span class="count" id="tab-count-bloco"></span></button>
       <button class="tab" role="tab" id="tab-equipe" aria-selected="false" hidden>Equipe <span class="count" id="tab-count-equipe"></span></button>
+      <button class="tab" role="tab" id="tab-atualizacoes" aria-selected="false" hidden>Atualizações</button>
       <button class="tab" role="tab" id="tab-busca" aria-selected="false" hidden tabindex="-1">Pesquisa global</button>
       <button class="tab" role="tab" id="tab-links" aria-selected="false">Links úteis <span class="count" id="tab-count-links"></span></button>
     </div>
@@ -788,6 +909,61 @@
       <button class="btn btn-primary" id="btn-add-member">Adicionar pessoa</button>
     </div>
     <div class="team-list" id="team-list"></div>
+  </section>
+
+  <section id="view-atualizacoes" hidden>
+    <div class="team-head updates-admin-heading">
+      <div>
+        <h2>Atualizações</h2>
+        <p>Publique novidades para a equipe. Somente atualizações publicadas e não arquivadas aparecem na tela de login.</p>
+      </div>
+      <button class="btn btn-primary" id="updates-new">+ Nova atualização</button>
+    </div>
+    <div class="updates-admin-filters" id="updates-admin-filters" role="group" aria-label="Filtrar atualizações">
+      <button type="button" class="btn btn-sm active" data-update-filter="todas" aria-pressed="true">Todas</button>
+      <button type="button" class="btn btn-sm" data-update-filter="publicadas" aria-pressed="false">Publicadas</button>
+      <button type="button" class="btn btn-sm" data-update-filter="rascunhos" aria-pressed="false">Rascunhos</button>
+      <button type="button" class="btn btn-sm" data-update-filter="arquivadas" aria-pressed="false">Arquivadas</button>
+    </div>
+    <div class="status-line" id="updates-admin-status" aria-live="polite"></div>
+    <section class="updates-editor" id="updates-editor" hidden>
+      <div class="updates-editor-heading">
+        <div><span class="updates-overline">EDITOR DE PUBLICAÇÃO</span><h3 id="updates-editor-title">Nova atualização</h3></div>
+        <button type="button" class="btn btn-sm" id="updates-cancel">Cancelar</button>
+      </div>
+      <form id="updates-form" novalidate>
+        <div class="form-error" id="updates-error" role="alert"></div>
+        <div class="updates-form-grid">
+          <div class="field">
+            <label for="updates-version">Versão</label>
+            <input id="updates-version" type="text" maxlength="32" placeholder="Ex.: v2.0.0" required>
+          </div>
+          <div class="field">
+            <label for="updates-category">Categoria</label>
+            <select id="updates-category">
+              <option value="recurso">Novo recurso</option>
+              <option value="melhoria">Melhoria</option>
+              <option value="correcao">Correção</option>
+              <option value="aviso">Aviso</option>
+            </select>
+          </div>
+          <div class="field updates-field-wide">
+            <label for="updates-title">Título</label>
+            <input id="updates-title" type="text" maxlength="100" placeholder="O que mudou?" required>
+          </div>
+          <div class="field updates-field-wide">
+            <label for="updates-description">Descrição</label>
+            <textarea id="updates-description" rows="4" maxlength="600" placeholder="Explique brevemente o que foi adicionado, melhorado ou corrigido." required></textarea>
+            <p class="form-note">Não inclua dados de pacientes, informações clínicas ou credenciais.</p>
+          </div>
+        </div>
+        <div class="updates-form-actions">
+          <button type="submit" class="btn" id="updates-save-draft" value="rascunho">Salvar rascunho</button>
+          <button type="submit" class="btn btn-primary" id="updates-publish" value="publicar">Salvar e publicar</button>
+        </div>
+      </form>
+    </section>
+    <div class="updates-admin-list" id="updates-admin-list"></div>
   </section>
 </div>
 
@@ -1086,7 +1262,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     respostas: [], contatos: [], pad: {}, members: [], links: [], linkCategories: [], linkFavorites: new Set(), linkCategory: "all", linkEditingId: null, linksLastFetch: 0,
     query: "", activeCategory: "all", personalFavorites: new Set(), favoritesReady: false,
     selectedId: null, editingId: null, padDate: null,
-    lastRespostasFetch: 0
+    lastRespostasFetch: 0,
+    atualizacoes: [], atualizacoesLoaded: false, atualizacoesFilter: "todas", editingUpdateId: null
   };
 
   /* ================= Helpers ================= */
@@ -1333,6 +1510,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     $("menu-email").textContent = state.me.email + (isAdmin() ? " · administrador" : " · membro");
     $("btn-new").hidden = !isAdmin();
     $("tab-equipe").hidden = !isAdmin();
+    $("tab-atualizacoes").hidden = !isAdmin();
     $("links-add").hidden = !isAdmin();
     $("links-manage-cats").hidden = !isAdmin();
     $("pad-to-answer").hidden = !isAdmin();
@@ -1345,7 +1523,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var hash = (location.hash || "").replace("#", "");
     var pref = null; try{ pref = localStorage.getItem(VIEW_KEY); }catch(e){}
     var initial = VIEWS.indexOf(hash) !== -1 ? hash : (VIEWS.includes(pref) ? pref : "respostas");
-    if (initial === "equipe" && !isAdmin()) initial = "respostas";
+    if ((initial === "equipe" || initial === "atualizacoes") && !isAdmin()) initial = "respostas";
     if (initial === "busca") initial = "respostas";
     setView(initial, { focus: initial === "bloco" });
   }
@@ -1610,7 +1788,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
 
   /* ---------- Contatos ---------- */
-  var VIEWS = ["respostas", "contatos", "bloco", "equipe", "links", "busca"];
+  var VIEWS = ["respostas", "contatos", "bloco", "equipe", "atualizacoes", "links", "busca"];
   var COPY_ICON = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M3 10.5V3.8A1.3 1.3 0 014.3 2.5H10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
   var EDIT_ICON = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M11.3 2.3a1.5 1.5 0 012.1 2.1L5 12.8l-2.9.7.7-2.9 8.5-8.3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
   var TRASH_ICON = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 5h10M6.5 5V3.5h3V5M4.5 5l.6 8.2a1 1 0 001 .8h3.8a1 1 0 001-.8L11.5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -2377,7 +2555,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   var searchOrigin = "respostas";
   function setView(v, opts){
     opts = opts || {};
-    if (v === "equipe" && !isAdmin()) v = "respostas";
+    if ((v === "equipe" || v === "atualizacoes") && !isAdmin()) v = "respostas";
     if (VIEWS.indexOf(v) === -1) v = "respostas";
     state.view = v;
     if (v !== "busca") searchOrigin = v;
@@ -2393,11 +2571,226 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     $("search").placeholder = "Pesquisar respostas, contatos e links…";
     if (v === "bloco"){ if (!state.padDate) state.padDate = todayIso(); loadPadEditor(!!opts.focus); }
     else if (v === "equipe"){ renderTeam(); loadMembers(); }
+    else if (v === "atualizacoes"){ renderAdminUpdates(); loadAdminUpdates(); }
     else if (v === "links"){ renderLinks(); if (Date.now() - state.linksLastFetch > 30000) loadLinks(); if (opts.focus) $("search").focus(); }
     else if (v === "busca" || v === "favoritos"){ renderDiscovery(); if (opts.focus) $("search").focus(); }
     else if (v === "contatos"){ renderContatos(); if (opts.focus) $("search").focus(); }
     else { renderRespostas(); }
     try{ history.replaceState(null, "", "#" + (v === "busca" ? searchOrigin : v)); }catch(e){}
+  }
+
+  /* ---------- Atualizações / Patch Notes ---------- */
+  var UPDATE_CATEGORY_LABELS = {
+    recurso: "Novo recurso", melhoria: "Melhoria", correcao: "Correção", aviso: "Aviso"
+  };
+  function updateCategoryLabel(category){
+    return UPDATE_CATEGORY_LABELS[category] || "Atualização";
+  }
+  function updateDateLabel(value){
+    if (!value) return "Data não informada";
+    var date = new Date(value);
+    if (isNaN(date.getTime())) return "Data não informada";
+    return date.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }).replace(/\./g, "").toUpperCase();
+  }
+  function updateMissingTable(err){
+    var code = err && err.code;
+    var message = err && err.message || "";
+    return code === "42P01" || code === "PGRST205" || /console_atualizacoes.*(not found|does not exist)/i.test(message);
+  }
+  function renderLoginUpdates(items, unavailable){
+    var list = $("login-release-list"), count = $("login-update-count");
+    if (!list || !count) return;
+    if (unavailable){
+      count.textContent = "Indisponível";
+      list.innerHTML = '<p class="login-release-foot">O histórico de atualizações estará disponível após a configuração do módulo.</p>';
+      return;
+    }
+    count.textContent = String(items.length).padStart(2, "0") + (items.length === 1 ? " atualização" : " atualizações");
+    if (!items.length){
+      list.innerHTML = '<p class="login-release-foot">Nenhuma atualização publicada no momento.</p>';
+      return;
+    }
+    list.innerHTML = items.map(function(item){
+      return '<article class="login-release-item">' +
+        '<time class="login-release-date" datetime="' + escapeHtml(item.publicado_em || "") + '">' + escapeHtml(updateDateLabel(item.publicado_em)) + '</time>' +
+        '<div class="login-release-content">' +
+          '<span class="login-release-type">' + escapeHtml(item.versao || "Console") + ' · ' + escapeHtml(updateCategoryLabel(item.categoria)) + '</span>' +
+          '<h3>' + escapeHtml(item.titulo) + '</h3>' +
+          '<p>' + escapeHtml(item.descricao).replace(/\n/g, "<br>") + '</p>' +
+        '</div></article>';
+    }).join("");
+  }
+  async function loadLoginUpdates(){
+    if (!sb) return;
+    try{
+      var r = await sb.from("console_atualizacoes")
+        .select("id, versao, titulo, descricao, categoria, publicado_em")
+        .eq("publicado", true).eq("arquivado", false)
+        .order("publicado_em", { ascending: false }).limit(5);
+      if (r.error){
+        console.warn("Não foi possível carregar as atualizações públicas:", r.error);
+        renderLoginUpdates([], updateMissingTable(r.error));
+        return;
+      }
+      renderLoginUpdates(r.data || [], false);
+    }catch(err){
+      console.warn("Falha ao carregar atualizações públicas:", err);
+      renderLoginUpdates([], false);
+    }
+  }
+  async function loadAdminUpdates(){
+    if (!isAdmin()) return;
+    $("updates-admin-status").textContent = "Carregando atualizações…";
+    try{
+      var r = await sb.from("console_atualizacoes")
+        .select("id, versao, titulo, descricao, categoria, publicado, arquivado, publicado_em, criado_em, atualizado_em")
+        .order("atualizado_em", { ascending: false });
+      if (r.error) throw r.error;
+      state.atualizacoes = r.data || [];
+      state.atualizacoesLoaded = true;
+      $("updates-admin-status").textContent = state.atualizacoes.length ? "" : "Nenhuma atualização cadastrada.";
+      renderAdminUpdates();
+    }catch(err){
+      state.atualizacoesLoaded = false;
+      $("updates-admin-status").textContent = updateMissingTable(err)
+        ? "A tabela ainda não existe no Supabase. Execute supabase/console-atualizacoes.sql no SQL Editor."
+        : friendlyError(err, "Não foi possível carregar as atualizações.");
+      $("updates-admin-list").innerHTML = "";
+    }
+  }
+  function renderAdminUpdates(){
+    if (!isAdmin()) return;
+    var filters = $("updates-admin-filters");
+    filters.querySelectorAll("[data-update-filter]").forEach(function(btn){
+      var active = btn.getAttribute("data-update-filter") === state.atualizacoesFilter;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    var items = state.atualizacoes.filter(function(item){
+      if (state.atualizacoesFilter === "publicadas") return item.publicado && !item.arquivado;
+      if (state.atualizacoesFilter === "rascunhos") return !item.publicado && !item.arquivado;
+      if (state.atualizacoesFilter === "arquivadas") return item.arquivado;
+      return true;
+    });
+    var list = $("updates-admin-list");
+    if (!items.length){
+      list.innerHTML = '<div class="empty-state"><h3>Nenhuma atualização nesta seleção</h3><p>Crie uma nova publicação ou escolha outro filtro.</p></div>';
+      return;
+    }
+    list.innerHTML = items.map(function(item){
+      var status = item.arquivado ? "Arquivada" : (item.publicado ? "Publicada" : "Rascunho");
+      var statusClass = item.arquivado ? "archived" : (item.publicado ? "published" : "draft");
+      var mainAction = item.arquivado
+        ? '<button type="button" class="btn btn-sm" data-update-action="restaurar" data-update-id="' + escapeHtml(item.id) + '">Restaurar</button>'
+        : '<button type="button" class="btn btn-sm" data-update-action="' + (item.publicado ? "retirar" : "publicar") + '" data-update-id="' + escapeHtml(item.id) + '">' + (item.publicado ? "Retirar do ar" : "Publicar") + '</button>';
+      var archiveAction = item.arquivado ? "" : '<button type="button" class="btn btn-sm" data-update-action="arquivar" data-update-id="' + escapeHtml(item.id) + '">Arquivar</button>';
+      return '<article class="updates-admin-row">' +
+        '<div class="updates-admin-copy">' +
+          '<div class="updates-admin-meta"><span class="updates-version">' + escapeHtml(item.versao) + '</span><span class="updates-status ' + statusClass + '">' + status + '</span><span class="updates-category">' + escapeHtml(updateCategoryLabel(item.categoria)) + '</span><time>' + escapeHtml(updateDateLabel(item.publicado_em || item.atualizado_em || item.criado_em)) + '</time></div>' +
+          '<h3>' + escapeHtml(item.titulo) + '</h3><p>' + escapeHtml(item.descricao).replace(/\n/g, "<br>") + '</p>' +
+        '</div><div class="updates-admin-actions">' +
+          '<button type="button" class="btn btn-sm" data-update-action="editar" data-update-id="' + escapeHtml(item.id) + '">Editar</button>' +
+          mainAction + archiveAction +
+        '</div></article>';
+    }).join("");
+  }
+  function updateById(id){
+    return state.atualizacoes.filter(function(item){ return item.id === id; })[0] || null;
+  }
+  function openUpdateEditor(item){
+    if (!isAdmin()) return;
+    state.editingUpdateId = item ? item.id : null;
+    $("updates-form").reset();
+    $("updates-error").classList.remove("show");
+    $("updates-version").value = item ? item.versao : "";
+    $("updates-title").value = item ? item.titulo : "";
+    $("updates-category").value = item ? item.categoria : "recurso";
+    $("updates-description").value = item ? item.descricao : "";
+    $("updates-editor-title").textContent = item ? "Editar atualização" : "Nova atualização";
+    $("updates-editor").hidden = false;
+    $("updates-editor").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("updates-version").focus();
+  }
+  function closeUpdateEditor(){
+    $("updates-editor").hidden = true;
+    state.editingUpdateId = null;
+    $("updates-form").reset();
+    $("updates-error").classList.remove("show");
+  }
+  async function saveUpdate(e){
+    e.preventDefault();
+    if (!isAdmin()) return;
+    setError("updates-error", "");
+    var versao = $("updates-version").value.trim();
+    var titulo = $("updates-title").value.trim();
+    var descricao = $("updates-description").value.trim();
+    var categoria = $("updates-category").value;
+    if (!versao || !titulo || !descricao){
+      setError("updates-error", "Preencha versão, título e descrição.");
+      return;
+    }
+    var publish = !!(e.submitter && e.submitter.value === "publicar");
+    var existing = state.editingUpdateId ? updateById(state.editingUpdateId) : null;
+    var publishedAt = publish
+      ? ((!existing || !existing.publicado) ? new Date().toISOString() : (existing.publicado_em || new Date().toISOString()))
+      : (existing && existing.publicado_em ? existing.publicado_em : null);
+    var payload = {
+      versao: versao, titulo: titulo, descricao: descricao, categoria: categoria,
+      publicado: publish, arquivado: false, publicado_em: publishedAt
+    };
+    if (!state.editingUpdateId) payload.criado_por = state.session.user.id;
+    var button = e.submitter || $("updates-save-draft");
+    busy(button, true, publish ? "Publicando…" : "Salvando…");
+    try{
+      var result = state.editingUpdateId
+        ? await sb.from("console_atualizacoes").update(payload).eq("id", state.editingUpdateId).select("id")
+        : await sb.from("console_atualizacoes").insert(payload).select("id");
+      if (result.error) throw result.error;
+      if (!result.data || !result.data.length) throw new Error("permission denied");
+      closeUpdateEditor();
+      await loadAdminUpdates();
+      await loadLoginUpdates();
+      showToast(publish ? "Atualização publicada para a equipe" : "Rascunho salvo");
+    }catch(err){
+      setError("updates-error", friendlyError(err, "Não foi possível salvar a atualização."));
+    }finally{
+      busy(button, false);
+    }
+  }
+  async function changeUpdateStatus(id, action){
+    if (!isAdmin()) return;
+    var item = updateById(id);
+    if (!item) return;
+    var payload;
+    if (action === "publicar") payload = { publicado: true, arquivado: false, publicado_em: new Date().toISOString() };
+    else if (action === "retirar") payload = { publicado: false };
+    else if (action === "arquivar") payload = { publicado: false, arquivado: true };
+    else if (action === "restaurar") payload = { publicado: false, arquivado: false };
+    else return;
+    var r = await sb.from("console_atualizacoes").update(payload).eq("id", id).select("id");
+    if (r.error) throw r.error;
+    if (!r.data || !r.data.length) throw new Error("permission denied");
+    await loadAdminUpdates();
+    await loadLoginUpdates();
+    showToast(action === "publicar" ? "Atualização publicada" : action === "retirar" ? "Atualização retirada do ar" : action === "arquivar" ? "Atualização arquivada" : "Atualização restaurada como rascunho");
+  }
+  function handleAdminUpdateAction(e){
+    var button = e.target.closest("[data-update-action]");
+    if (!button || !isAdmin()) return;
+    var id = button.getAttribute("data-update-id");
+    var action = button.getAttribute("data-update-action");
+    var item = updateById(id);
+    if (!item) return;
+    if (action === "editar"){ openUpdateEditor(item); return; }
+    if (action === "publicar"){
+      askConfirm("Publicar atualização?", "Esta publicação ficará visível para todos na tela de login.", "Publicar", function(){ return changeUpdateStatus(id, action); }, true);
+    }else if (action === "retirar"){
+      askConfirm("Retirar atualização do ar?", "A publicação deixará de aparecer na tela de login, mas continuará salva como rascunho.", "Retirar do ar", function(){ return changeUpdateStatus(id, action); }, true);
+    }else if (action === "arquivar"){
+      askConfirm("Arquivar atualização?", "Ela deixará de aparecer na tela de login e ficará disponível no filtro de arquivadas.", "Arquivar", function(){ return changeUpdateStatus(id, action); });
+    }else if (action === "restaurar"){
+      changeUpdateStatus(id, action).catch(function(err){ showToast(friendlyError(err)); });
+    }
   }
 
   /* ---------- Overlays ---------- */
@@ -2444,6 +2837,17 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     $("tab-contatos").addEventListener("click", function(){ setView("contatos", { focus: true }); });
     $("tab-bloco").addEventListener("click", function(){ setView("bloco", { focus: true }); });
     $("tab-equipe").addEventListener("click", function(){ setView("equipe"); });
+    $("tab-atualizacoes").addEventListener("click", function(){ if (isAdmin()) setView("atualizacoes"); });
+    $("updates-new").addEventListener("click", function(){ if (isAdmin()) openUpdateEditor(null); });
+    $("updates-cancel").addEventListener("click", closeUpdateEditor);
+    $("updates-form").addEventListener("submit", saveUpdate);
+    $("updates-admin-filters").addEventListener("click", function(e){
+      var btn = e.target.closest("[data-update-filter]");
+      if (!btn || !isAdmin()) return;
+      state.atualizacoesFilter = btn.getAttribute("data-update-filter");
+      renderAdminUpdates();
+    });
+    $("updates-admin-list").addEventListener("click", handleAdminUpdateAction);
     $("tab-links").addEventListener("click", function(){ setView("links", { focus: true }); });
     $("links-add").addEventListener("click", function(){ openLinksForm(null); });
     $("links-category").addEventListener("change",toggleLinkCategoryInput);
@@ -2619,6 +3023,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       auth: { persistSession: true, autoRefreshToken: true, storageKey: "console-atendimento-equipe-auth" }
     });
     wire();
+    loadLoginUpdates();
     sb.auth.onAuthStateChange(function(event){
       if (event === "SIGNED_OUT" && !$("screen-app").hidden){ showScreen("screen-login"); }
     });
