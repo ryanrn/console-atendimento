@@ -1000,7 +1000,7 @@
         </article>
       </div>
       <div class="scripts-safety"><span class="scripts-safety-mark">!</span><p><strong>Use somente scripts publicados nesta biblioteca.</strong> Um userscript pode ler ou modificar informações das páginas indicadas no cabeçalho <code>@match</code> e solicitar permissões adicionais por <code>@grant</code>. Confira o escopo e nunca instale código de fontes desconhecidas. O Console apenas armazena e distribui os arquivos; ele não executa os scripts.</p></div>
-      <div class="scripts-teams-help"><span class="scripts-teams-mark">?</span><div><strong>Ficou com dúvida durante a instalação?</strong><p>Me chame no Microsoft Teams. Posso ajudar na configuração do Tampermonkey e na instalação do script.</p></div></div>
+      <div class="scripts-teams-help"><span class="scripts-teams-mark">?</span><div><strong>Ficou com dúvida durante a instalação?</strong><p>Teams - Ryan Felipe Felix</p></div></div>
     </section>
     <div class="scripts-library-toolbar">
       <div><h3>Scripts disponíveis</h3><p id="scripts-status" class="status-line" aria-live="polite">Carregando biblioteca…</p></div>
@@ -2772,7 +2772,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (!state.session) return;
     $("scripts-status").textContent = "Carregando biblioteca…";
     try{
-      var q=sb.from("console_scripts").select("id,titulo,descricao,versao,sistemas,navegadores,tags,observacoes,arquivo_nome,storage_path,tamanho_bytes,publicado,arquivado,criado_em,atualizado_em").order("atualizado_em",{ascending:false});
+      var q=sb.from("console_scripts").select("id,titulo,descricao,versao,sistemas,navegadores,tags,observacoes,arquivo_nome,storage_path,codigo_fonte,tamanho_bytes,publicado,arquivado,criado_em,atualizado_em").order("atualizado_em",{ascending:false});
       if(!isAdmin()) q=q.eq("publicado",true).eq("arquivado",false);
       var r=await q; if(r.error)throw r.error; state.scripts=r.data||[]; renderScripts();
     }catch(err){ $("scripts-status").textContent=friendlyError(err,"Não foi possível carregar a biblioteca."); $("scripts-grid").innerHTML=""; }
@@ -2824,13 +2824,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         titulo:title,versao:version,descricao:desc,sistemas:$("script-systems").value.trim(),
         navegadores:browsers,tags:$("script-tags").value.split(",").map(function(x){return x.trim();}).filter(Boolean).slice(0,12),
         observacoes:$("script-notes").value.trim(),arquivo_nome:filename,storage_path:path,
+        codigo_fonte:file?null:(existing&&existing.codigo_fonte?existing.codigo_fonte:null),
         tamanho_bytes:file?file.size:existing.tamanho_bytes,publicado:publish,arquivado:false
       };
       var result;
       if(existing) result=await sb.from("console_scripts").update(payload).eq("id",existing.id).select("id");
       else{payload.id=scriptId;payload.criado_por=state.session.user.id;result=await sb.from("console_scripts").insert(payload).select("id");}
       if(result.error)throw result.error; if(!result.data||!result.data.length)throw new Error("permission denied");
-      if(uploadedPath&&oldPath&&uploadedPath!==oldPath){
+      if(uploadedPath&&oldPath&&uploadedPath!==oldPath&&oldPath.indexOf("scripts/db/")!==0){
         var removed=await sb.storage.from(SCRIPT_BUCKET).remove([oldPath]);
         if(removed.error)console.warn("O arquivo antigo permaneceu no bucket.",removed.error);
       }
@@ -2846,8 +2847,17 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   async function downloadScript(item,button){
     if(!item)return;busy(button,true,"Baixando…");
-    try{var r=await sb.storage.from(SCRIPT_BUCKET).download(item.storage_path);if(r.error)throw r.error;downloadScriptFile(r.data,item.arquivo_nome);showToast("Download iniciado: "+item.arquivo_nome);}
-    catch(err){showToast(friendlyError(err,"Não foi possível baixar o script."));}
+    try{
+      if(typeof item.codigo_fonte==="string"&&item.codigo_fonte.length){
+        var sourceBlob=new Blob([item.codigo_fonte],{type:"text/javascript;charset=utf-8"});
+        downloadScriptFile(sourceBlob,item.arquivo_nome);
+      }else{
+        var r=await sb.storage.from(SCRIPT_BUCKET).download(item.storage_path);
+        if(r.error)throw r.error;
+        downloadScriptFile(r.data,item.arquivo_nome);
+      }
+      showToast("Download iniciado: "+item.arquivo_nome);
+    }catch(err){showToast(friendlyError(err,"Não foi possível baixar o script."));}
     finally{busy(button,false);}
   }
   async function changeScriptStatus(id,action){
