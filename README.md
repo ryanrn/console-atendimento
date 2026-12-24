@@ -62,6 +62,7 @@ Configuração do Supabase aplicada no projeto conectado:
 3. `supabase/console-scripts-storage-read-policy.sql` — restringe o Storage a arquivos ligados a scripts publicados; administradores ativos podem ler os arquivos de rascunhos.
 4. `supabase/console-scripts-source-column.sql` — permite anexos iniciais guardados como conteúdo textual protegido por RLS.
 5. `supabase/console-scripts-distribution.sql` — cria tokens individuais para os endereços estáveis de instalação e atualização.
+6. `supabase/console-scripts-install-bootstrap-versions.sql` — incrementa o patch dos scripts já publicados no primeiro pacote, para que instalações antigas aceitem a nova URL de atualização.
 
 Scripts já adicionados e publicados na biblioteca:
 - `Copiar codigo MS (Salesforce)-1.0.user.js`
