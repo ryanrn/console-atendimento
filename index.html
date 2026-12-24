@@ -3101,12 +3101,23 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         var removed=await sb.storage.from(SCRIPT_BUCKET).remove([oldPath]);
         if(removed.error)console.warn("O arquivo antigo permaneceu no bucket.",removed.error);
       }
-      closeScriptEditor(); await loadScripts(true); showToast(publish?"Script publicado para a equipe":"Script salvo como rascunho");
+      var distributionWarning = "";
+      try{ await syncScriptDistribution(scriptId); }
+      catch(syncError){ distributionWarning = friendlyError(syncError,"falha na distribuição pública"); console.warn("Distribuição do userscript não sincronizada.",syncError); }
+      closeScriptEditor(); await loadScripts(true);
+      showToast(distributionWarning ? "Script salvo; atenção: não foi possível sincronizar a instalação automática." : (publish?"Script publicado para a equipe":"Script salvo como rascunho"));
     }catch(err){
       if(uploadedPath)await sb.storage.from(SCRIPT_BUCKET).remove([uploadedPath]);
       setError("scripts-error",friendlyError(err,"Não foi possível salvar o script."));
     }finally{busy(button,false);}
   }
+  async function syncScriptDistribution(id){
+    var result=await sb.functions.invoke("tampermonkey-script",{body:{action:"sync-one",id:id}});
+    if(result.error)throw result.error;
+    if(!result.data||!result.data.ok)throw new Error("Não foi possível sincronizar o arquivo de instalação.");
+    return result.data;
+  }
+
   async function installScript(item,button){
     if(!item||!item.publicado||item.arquivado)return;
     // Abrimos a aba dentro do gesto do usuário para evitar bloqueio de pop-up.
@@ -3157,7 +3168,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     else if(action==="restaurar")payload={publicado:false,arquivado:false};else return;
     var r=await sb.from("console_scripts").update(payload).eq("id",id).select("id");
     if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error("permission denied");
-    await loadScripts(true);showToast(action==="publicar"?"Script publicado para a equipe":action==="retirar"?"Script retirado da biblioteca":action==="arquivar"?"Script arquivado":"Script restaurado como rascunho");
+    var distributionWarning = "";
+    try{ await syncScriptDistribution(id); }
+    catch(syncError){ distributionWarning = friendlyError(syncError,"falha na distribuição pública"); console.warn("Distribuição do userscript não sincronizada.",syncError); }
+    await loadScripts(true);
+    showToast(distributionWarning ? "Status salvo; atenção: a distribuição do script não foi sincronizada." : (action==="publicar"?"Script publicado para a equipe":action==="retirar"?"Script retirado da biblioteca":action==="arquivar"?"Script arquivado":"Script restaurado como rascunho"));
   }
   function handleScriptAction(e){
     var b=e.target.closest("[data-script-action]");if(!b)return;
