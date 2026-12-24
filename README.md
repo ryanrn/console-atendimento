@@ -71,8 +71,11 @@ Os dois anexos mantêm o código original, sem modificações. Os downloads dess
 
 - Membros ativos podem consultar e baixar apenas scripts publicados e não arquivados.
 - Administradores ativos podem enviar, editar, publicar, retirar do ar e arquivar scripts.
+- A Edge Function `tampermonkey-script` cria links de instalação para membros ativos e entrega o código apenas quando o script está publicado e não arquivado. Ela usa a service role exclusivamente no servidor e o bucket `console-scripts` continua privado.
 - O bucket é privado, limita cada arquivo a 256 KiB e aceita conteúdo JavaScript/texto.
-- O Console não executa os arquivos: ele os distribui para instalação no Tampermonkey, mantendo o download manual como alternativa.
+- O Console não executa os arquivos: o botão **Instalar no Tampermonkey** abre o instalador da extensão, e **Baixar .user.js** permanece disponível como alternativa manual.
+- A entrega injeta `@version`, `@updateURL` e `@downloadURL` usando a versão cadastrada; o arquivo original armazenado permanece intacto.
+- Quem instalou scripts antes desse recurso precisa reinstalar uma vez pelo novo botão para registrar o endereço estável de atualização. As atualizações seguintes usam esse mesmo endereço.
 - O botão **Instalar no Tampermonkey** abre diretamente o instalador do navegador. A pessoa confirma a instalação na extensão; não há instalação silenciosa.
 - A URL de instalação e atualização é individual e estável por script. O código servido recebe `@version`, `@updateURL` e `@downloadURL` automaticamente, sem alterar o arquivo original guardado.
 - A URL pública só entrega o script enquanto ele estiver publicado e não arquivado. O endpoint valida o token individual e consulta o bucket privado; o bucket não é tornado público.
