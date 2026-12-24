@@ -42,6 +42,14 @@ Configuração do Supabase aplicada no projeto conectado:
 
 1. `supabase/console-scripts.sql` — tabela `public.console_scripts`, bucket privado `console-scripts` e políticas RLS.
 2. `supabase/console-scripts-filename-fix.sql` — validação da extensão `.user.js`.
+3. `supabase/console-scripts-storage-read-policy.sql` — restringe o Storage a arquivos ligados a scripts publicados; administradores ativos podem ler os arquivos de rascunhos.
+4. `supabase/console-scripts-source-column.sql` — permite anexos iniciais guardados como conteúdo textual protegido por RLS.
+
+Scripts já adicionados e publicados na biblioteca:
+- `Copiar codigo MS (Salesforce)-1.0.user.js`
+- `Abrir Downloads em Blob (visualizar em vez de baixar)-1.0.user.js`
+
+Os dois anexos mantêm o código original, sem modificações. Os downloads desses anexos são gerados a partir do conteúdo preservado no banco; novos uploads feitos pelo painel continuam usando o bucket privado.
 
 - Membros ativos podem consultar e baixar apenas scripts publicados e não arquivados.
 - Administradores ativos podem enviar, editar, publicar, retirar do ar e arquivar scripts.
