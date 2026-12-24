@@ -819,6 +819,7 @@
   .script-tag{font-size:10px;color:var(--text-muted);background:var(--surface-2);border-radius:4px;padding:4px 7px}
   .script-notes{font-size:11px;line-height:1.5;color:var(--text-muted);margin:0;padding:9px 10px;background:var(--surface-2);border-radius:5px}.script-notes strong{color:var(--text)}
   .script-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:11px;margin-top:auto;border-top:1px solid var(--border)}
+  .script-card-download-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   .script-file-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:10px "JetBrains Mono",monospace;color:var(--text-muted)}
   .script-admin-actions{display:flex;gap:6px;flex-wrap:wrap;padding-top:9px;border-top:1px solid var(--border)}
   @media(max-width:820px){.scripts-guide-steps{grid-template-columns:1fr}.scripts-guide-step:nth-last-child(1){border-bottom:0}}
@@ -3006,6 +3007,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var browsers = (x.navegadores||[]).map(function(b){return '<span class="script-browser-tag">'+escapeHtml(b)+'</span>';}).join("");
       var tags = (x.tags||[]).map(function(t){return '<span class="script-tag">'+escapeHtml(t)+'</span>';}).join("");
       var reportAction = x.publicado && !x.arquivado ? '<button class="btn btn-report-icon" type="button" data-script-action="sinalizar" data-script-id="'+escapeHtml(x.id)+'" aria-label="Sinalizar conteúdo" title="Sinalizar conteúdo">'+REPORT_ICON+'</button>' : "";
+      var installAction = x.publicado && !x.arquivado ? '<button class="btn btn-primary btn-sm" type="button" data-script-action="instalar" data-script-id="'+escapeHtml(x.id)+'">Instalar no Tampermonkey</button>' : "";
       var actions = admin ? '<div class="script-admin-actions"><button class="btn btn-sm" type="button" data-script-action="editar" data-script-id="'+escapeHtml(x.id)+'">Editar</button>' +
         (x.arquivado ? '<button class="btn btn-sm" type="button" data-script-action="restaurar" data-script-id="'+escapeHtml(x.id)+'">Restaurar</button>' :
         '<button class="btn btn-sm" type="button" data-script-action="'+(x.publicado?'retirar':'publicar')+'" data-script-id="'+escapeHtml(x.id)+'">'+(x.publicado?'Retirar do ar':'Publicar')+'</button><button class="btn btn-sm" type="button" data-script-action="arquivar" data-script-id="'+escapeHtml(x.id)+'">Arquivar</button>')+'</div>' : "";
@@ -3015,7 +3017,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         (x.sistemas?'<p class="script-target"><span>FUNCIONA EM</span>'+escapeHtml(x.sistemas)+'</p>':'')+
         '<div class="script-browser-tags">'+browsers+'</div>'+(tags?'<div class="script-tags">'+tags+'</div>':'')+
         (x.observacoes?'<p class="script-notes"><strong>Observação:</strong> '+escapeHtml(x.observacoes)+'</p>':'')+
-        '<div class="script-card-footer"><span class="script-file-name">'+escapeHtml(x.arquivo_nome)+'</span><div class="script-card-download-actions">'+reportAction+'<button class="btn btn-primary btn-sm" type="button" data-script-action="baixar" data-script-id="'+escapeHtml(x.id)+'">Baixar .user.js</button></div></div>'+actions+'</article>';
+        '<div class="script-card-footer"><span class="script-file-name">'+escapeHtml(x.arquivo_nome)+'</span><div class="script-card-download-actions">'+reportAction+installAction+'<button class="btn btn-sm" type="button" data-script-action="baixar" data-script-id="'+escapeHtml(x.id)+'">Baixar .user.js</button></div></div>'+actions+'</article>';
     }).join("");
   }
   async function loadScripts(force){
@@ -3062,6 +3064,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var title=$("script-title").value.trim(), version=$("script-version").value.trim(), desc=$("script-description").value.trim();
     var browsers=selectedScriptBrowsers(), file=$("script-file").files[0]||null, existing=state.editingScriptId?scriptById(state.editingScriptId):null;
     if(!title||!version||!desc){setError("scripts-error","Preencha nome, versão e descrição.");return;}
+    if(!/^\\d+(?:\\.\\d+){0,3}$/.test(version)){setError("scripts-error","Use uma versão numérica, como 1.0, 1.2.3 ou 2.6.0. Ela é usada nas atualizações automáticas do Tampermonkey.");return;}
     if(!browsers.length){setError("scripts-error","Selecione pelo menos um navegador testado.");return;}
     if(!existing&&!file){setError("scripts-error","Selecione o arquivo .user.js.");return;}
     try{await validateUserscriptFile(file);}catch(err){setError("scripts-error",err.message);return;}
@@ -3103,6 +3106,26 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       setError("scripts-error",friendlyError(err,"Não foi possível salvar o script."));
     }finally{busy(button,false);}
   }
+  async function installScript(item,button){
+    if(!item||!item.publicado||item.arquivado)return;
+    // Abrimos a aba dentro do gesto do usuário para evitar bloqueio de pop-up.
+    var installWindow=window.open("about:blank","_blank");
+    if(!installWindow){showToast("Permita pop-ups deste site para abrir o instalador do Tampermonkey.");return;}
+    busy(button,true,"Preparando instalação…");
+    try{
+      var result=await sb.functions.invoke("tampermonkey-script",{body:{action:"install-link",id:item.id}});
+      if(result.error)throw result.error;
+      var installUrl=result.data&&result.data.url;
+      if(typeof installUrl!=="string"||!installUrl)throw new Error("Não foi possível gerar o endereço de instalação.");
+      installWindow.opener=null;
+      installWindow.location.replace(installUrl);
+      showToast("Instalador aberto. Confirme a instalação no Tampermonkey.");
+    }catch(err){
+      try{installWindow.close();}catch(e){}
+      showToast(friendlyError(err,"Não foi possível abrir o instalador."));
+    }finally{busy(button,false);}
+  }
+
   function downloadScriptFile(blob,filename){
     var url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename||"script.user.js";
     document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},3000);
@@ -3139,6 +3162,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var b=e.target.closest("[data-script-action]");if(!b)return;
     var id=b.getAttribute("data-script-id"),action=b.getAttribute("data-script-action"),item=scriptById(id);if(!item)return;
     if(action==="baixar"){downloadScript(item,b);return;}
+    if(action==="instalar"){installScript(item,b);return;}
     if(action==="sinalizar"){openReportModal("script",item.id,item.titulo);return;}
     if(!isAdmin())return;
     if(action==="editar"){openScriptEditor(item);return;}
