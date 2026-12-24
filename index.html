@@ -169,15 +169,22 @@
 
   /* ---------- View bar ---------- */
   .viewbar{ display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-  .tabs{ display: inline-flex; gap: 2px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; flex-wrap: wrap; }
+  .tabs{ position:relative; isolation:isolate; display: inline-flex; gap: 2px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; flex-wrap: wrap; }
+  .tabs-indicator{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:9px;background:var(--surface);box-shadow:var(--shadow-sm);pointer-events:none;z-index:0;opacity:0;transform-origin:top left;transition:transform .22s cubic-bezier(.22,1,.36,1),opacity .14s ease}
+  .tabs-indicator.is-visible{opacity:1}
   .tab{
-    display: inline-flex; align-items: center; gap: 8px;
+    position:relative;z-index:1;display: inline-flex; align-items: center; gap: 8px;
     border: 0; background: transparent; color: var(--text-muted);
     font-size: 13.5px; font-weight: 600; padding: 8px 14px; border-radius: 9px;
-    transition: background .15s ease, color .15s ease;
+    transition: color .15s ease;
   }
   .tab:hover{ color: var(--text); }
-  .tab[aria-selected="true"]{ background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+  .tab[aria-selected="true"]{ background: transparent; color: var(--text); box-shadow: none; }
+
+  /* Troca de conteúdo: movimento curto, apenas em transform e opacity. */
+  @keyframes consoleViewEnter{from{opacity:0;transform:translate3d(0,4px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+  section[id^="view-"].view-enter{animation:consoleViewEnter .18s cubic-bezier(.2,.7,.3,1)}
+
   .tab .count{ font-family: "JetBrains Mono", monospace; font-size: 11px; opacity: .7; }
   .viewbar-right{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .sync-dot{ display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-muted); }
@@ -900,6 +907,7 @@
 
   <div class="viewbar">
     <div class="tabs" role="tablist" aria-label="Seções">
+      <span class="tabs-indicator" id="tabs-indicator" aria-hidden="true"></span>
       <button class="tab" role="tab" id="tab-respostas" aria-selected="true">Respostas prontas <span class="count" id="tab-count-respostas"></span></button>
       <button class="tab" role="tab" id="tab-scripts" aria-selected="false">Scripts</button>
       <button class="tab" role="tab" id="tab-contatos" aria-selected="false">Contatos <span class="count" id="tab-count-contatos"></span></button>
@@ -1135,7 +1143,7 @@
 <div class="overlay" id="overlay"></div>
 <div class="image-lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da imagem de referência" aria-hidden="true" hidden>
   <button type="button" class="image-lightbox-close" id="image-lightbox-close" aria-label="Fechar imagem ampliada">✕ Fechar</button>
-  <img id="image-lightbox-photo" alt="Imagem de referência ampliada">
+  <img id="image-lightbox-photo" alt="Imagem de referência ampliada" decoding="async">
 </div>
 
 <aside class="drawer" id="drawer" aria-hidden="true">
@@ -1387,8 +1395,19 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   var IMAGE_BUCKET = "console-respostas", pendingImage = null, removeImage = false, previewObjectUrl = null, imageRequestId = 0;
   function resetImagePreview(){if(previewObjectUrl)URL.revokeObjectURL(previewObjectUrl);previewObjectUrl=null;}
-  function imagePreview(url){$("f-image-preview").innerHTML = '<img alt="Prévia da imagem" style="max-width:100%;max-height:200px;object-fit:contain;border-radius:8px" src="'+escapeHtml(url)+'">';$("f-image-preview").hidden=false;$("f-image-remove").hidden=false;}
-  async function imageSignedUrl(path){var r=await sb.storage.from(IMAGE_BUCKET).createSignedUrl(path,300);if(r.error)throw r.error;return r.data.signedUrl;}
+  function imagePreview(url){$("f-image-preview").innerHTML = '<img alt="Prévia da imagem" decoding="async" style="max-width:100%;max-height:200px;object-fit:contain;border-radius:8px" src="'+escapeHtml(url)+'">';$("f-image-preview").hidden=false;$("f-image-remove").hidden=false;}
+  var signedImageUrlCache=Object.create(null);
+  async function imageSignedUrl(path){
+    var cached=signedImageUrlCache[path],now=Date.now();
+    if(cached&&cached.expiresAt>now)return cached.url;
+    var r=await sb.storage.from(IMAGE_BUCKET).createSignedUrl(path,300);
+    if(r.error)throw r.error;
+    var url=r.data.signedUrl;
+    signedImageUrlCache[path]={url:url,expiresAt:now+240000};
+    var keys=Object.keys(signedImageUrlCache);
+    if(keys.length>40)delete signedImageUrlCache[keys[0]];
+    return url;
+  }
   var lightboxPreviousFocus = null;
   function openImageLightbox(url){
     if(!url)return;
@@ -1411,7 +1430,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     var seq=++imageRequestId,box=$("drawer-image");box.hidden=true;box.innerHTML="";
     if(!n.imagePath&&!n.imageData)return;
     try{var url=n.imageData||await imageSignedUrl(n.imagePath);if(seq!==imageRequestId||state.selectedId!==n.id)return;
-      box.innerHTML='<p style="font-size:12px;margin-bottom:8px">Imagem de referência · apenas visualização</p><a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer"><img alt="Imagem ilustrativa" style="max-width:100%;max-height:340px;object-fit:contain;border-radius:8px" src="'+escapeHtml(url)+'"></a>';box.hidden=false;
+      box.innerHTML='<p style="font-size:12px;margin-bottom:8px">Imagem de referência · apenas visualização</p><a href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer"><img alt="Imagem ilustrativa" decoding="async" fetchpriority="high" style="max-width:100%;max-height:340px;object-fit:contain;border-radius:8px" src="'+escapeHtml(url)+'"></a>';box.hidden=false;
     }catch(err){if(seq===imageRequestId)showToast("Não foi possível carregar a imagem.");}
   }
   async function optimizeImage(file){
@@ -1440,7 +1459,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     selectedId: null, editingId: null, padDate: null,
     lastRespostasFetch: 0,
     atualizacoes: [], atualizacoesLoaded: false, atualizacoesFilter: "todas", editingUpdateId: null,
-    scripts: [], scriptsFilter: "todos", scriptsQuery: "", editingScriptId: null
+    scripts: [], scriptsFilter: "todos", scriptsQuery: "", editingScriptId: null, scriptsLastFetch: 0, scriptsLoading: false
   };
 
   /* ================= Helpers ================= */
@@ -2790,10 +2809,48 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   /* ---------- Views ---------- */
   var searchOrigin = "respostas";
+  var tabIndicatorFrame = 0, viewEnterFrame = 0, tabIndicatorObserver = null;
+  function syncTabIndicator(){
+    var nav=document.querySelector(".tabs"),indicator=$("tabs-indicator");
+    if(!nav||!indicator)return;
+    var active=nav.querySelector('.tab[aria-selected="true"]:not([hidden])');
+    if(!active){indicator.classList.remove("is-visible");return;}
+    var navRect=nav.getBoundingClientRect(),tabRect=active.getBoundingClientRect();
+    if(!tabRect.width||!tabRect.height){indicator.classList.remove("is-visible");return;}
+    var x=tabRect.left-navRect.left-nav.clientLeft;
+    var y=tabRect.top-navRect.top-nav.clientTop;
+    var transform="translate3d("+x+"px,"+y+"px,0) scale("+tabRect.width+","+tabRect.height+")";
+    if(!indicator.dataset.positioned){
+      indicator.style.transition="none";
+      indicator.style.transform=transform;
+      indicator.classList.add("is-visible");
+      indicator.dataset.positioned="true";
+      window.requestAnimationFrame(function(){indicator.style.transition="";});
+      return;
+    }
+    indicator.style.transform=transform;
+    indicator.classList.add("is-visible");
+  }
+  function scheduleTabIndicator(){
+    if(tabIndicatorFrame)window.cancelAnimationFrame(tabIndicatorFrame);
+    tabIndicatorFrame=window.requestAnimationFrame(function(){tabIndicatorFrame=0;syncTabIndicator();});
+  }
+  function animateViewEntry(view,previousView){
+    if(view===previousView)return;
+    var panel=$("view-"+view);
+    if(!panel||panel.hidden)return;
+    if(viewEnterFrame)window.cancelAnimationFrame(viewEnterFrame);
+    panel.classList.remove("view-enter");
+    viewEnterFrame=window.requestAnimationFrame(function(){
+      viewEnterFrame=0;
+      if(state.view===view&&!panel.hidden)panel.classList.add("view-enter");
+    });
+  }
   function setView(v, opts){
     opts = opts || {};
     if ((v === "equipe" || v === "atualizacoes") && !isAdmin()) v = "respostas";
     if (VIEWS.indexOf(v) === -1) v = "respostas";
+    var previousView=state.view;
     state.view = v;
     if (v !== "busca") searchOrigin = v;
     try{ if(v !== "busca") localStorage.setItem(VIEW_KEY, v); }catch(e){}
@@ -2814,6 +2871,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     else if (v === "busca" || v === "favoritos"){ renderDiscovery(); if (opts.focus) $("search").focus(); }
     else if (v === "contatos"){ renderContatos(); if (opts.focus) $("search").focus(); }
     else { renderRespostas(); }
+    scheduleTabIndicator();
+    animateViewEntry(v,previousView);
     try{ history.replaceState(null, "", "#" + (v === "busca" ? searchOrigin : v)); }catch(e){}
   }
 
@@ -2861,14 +2920,19 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         '<div class="script-card-footer"><span class="script-file-name">'+escapeHtml(x.arquivo_nome)+'</span><button class="btn btn-primary btn-sm" type="button" data-script-action="baixar" data-script-id="'+escapeHtml(x.id)+'">Baixar .user.js</button></div>'+actions+'</article>';
     }).join("");
   }
-  async function loadScripts(){
-    if (!state.session) return;
-    $("scripts-status").textContent = "Carregando biblioteca…";
+  async function loadScripts(force){
+    if(!state.session)return;
+    if(!force&&state.scriptsLastFetch&&Date.now()-state.scriptsLastFetch<30000)return;
+    if(state.scriptsLoading)return;
+    state.scriptsLoading=true;
+    $("scripts-status").textContent="Carregando biblioteca…";
     try{
-      var q=sb.from("console_scripts").select("id,titulo,descricao,versao,sistemas,navegadores,tags,observacoes,arquivo_nome,storage_path,codigo_fonte,tamanho_bytes,publicado,arquivado,criado_em,atualizado_em").order("atualizado_em",{ascending:false});
-      if(!isAdmin()) q=q.eq("publicado",true).eq("arquivado",false);
-      var r=await q; if(r.error)throw r.error; state.scripts=r.data||[]; renderScripts();
-    }catch(err){ $("scripts-status").textContent=friendlyError(err,"Não foi possível carregar a biblioteca."); $("scripts-grid").innerHTML=""; }
+      var q=sb.from("console_scripts").select("id,titulo,descricao,versao,sistemas,navegadores,tags,observacoes,arquivo_nome,storage_path,tamanho_bytes,publicado,arquivado,criado_em,atualizado_em").order("atualizado_em",{ascending:false});
+      if(!isAdmin())q=q.eq("publicado",true).eq("arquivado",false);
+      var r=await q;if(r.error)throw r.error;
+      state.scripts=r.data||[];state.scriptsLastFetch=Date.now();renderScripts();
+    }catch(err){$("scripts-status").textContent=friendlyError(err,"Não foi possível carregar a biblioteca.");$("scripts-grid").innerHTML="";}
+    finally{state.scriptsLoading=false;}
   }
   function openScriptEditor(item){
     if(!isAdmin())return;
@@ -2913,11 +2977,18 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         var upload=await sb.storage.from(SCRIPT_BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType:"text/javascript"});
         if(upload.error)throw upload.error; uploadedPath=path;
       }
+      var preservedSource=null;
+      if(existing&&!file&&existing.storage_path&&existing.storage_path.indexOf("scripts/db/")===0){
+        var sourceResult=await sb.from("console_scripts").select("codigo_fonte").eq("id",existing.id).maybeSingle();
+        if(sourceResult.error)throw sourceResult.error;
+        preservedSource=sourceResult.data&&sourceResult.data.codigo_fonte;
+        if(typeof preservedSource!=="string"||!preservedSource.length)throw new Error("O conteúdo original deste anexo não está disponível para preservar a edição.");
+      }
       var payload={
         titulo:title,versao:version,descricao:desc,sistemas:$("script-systems").value.trim(),
         navegadores:browsers,tags:$("script-tags").value.split(",").map(function(x){return x.trim();}).filter(Boolean).slice(0,12),
         observacoes:$("script-notes").value.trim(),arquivo_nome:filename,storage_path:path,
-        codigo_fonte:file?null:(existing&&existing.codigo_fonte?existing.codigo_fonte:null),
+        codigo_fonte:file?null:(preservedSource||null),
         tamanho_bytes:file?file.size:existing.tamanho_bytes,publicado:publish,arquivado:false
       };
       var result;
@@ -2928,7 +2999,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         var removed=await sb.storage.from(SCRIPT_BUCKET).remove([oldPath]);
         if(removed.error)console.warn("O arquivo antigo permaneceu no bucket.",removed.error);
       }
-      closeScriptEditor(); await loadScripts(); showToast(publish?"Script publicado para a equipe":"Script salvo como rascunho");
+      closeScriptEditor(); await loadScripts(true); showToast(publish?"Script publicado para a equipe":"Script salvo como rascunho");
     }catch(err){
       if(uploadedPath)await sb.storage.from(SCRIPT_BUCKET).remove([uploadedPath]);
       setError("scripts-error",friendlyError(err,"Não foi possível salvar o script."));
@@ -2941,9 +3012,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   async function downloadScript(item,button){
     if(!item)return;busy(button,true,"Baixando…");
     try{
-      if(typeof item.codigo_fonte==="string"&&item.codigo_fonte.length){
-        var sourceBlob=new Blob([item.codigo_fonte],{type:"text/javascript;charset=utf-8"});
-        downloadScriptFile(sourceBlob,item.arquivo_nome);
+      if(item.storage_path&&item.storage_path.indexOf("scripts/db/")===0){
+        var sourceResult=await sb.from("console_scripts").select("codigo_fonte").eq("id",item.id).maybeSingle();
+        if(sourceResult.error)throw sourceResult.error;
+        var source=sourceResult.data&&sourceResult.data.codigo_fonte;
+        if(typeof source!=="string"||!source.length)throw new Error("O conteúdo deste anexo não está disponível.");
+        downloadScriptFile(new Blob([source],{type:"text/javascript;charset=utf-8"}),item.arquivo_nome);
       }else{
         var r=await sb.storage.from(SCRIPT_BUCKET).download(item.storage_path);
         if(r.error)throw r.error;
@@ -2961,7 +3035,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     else if(action==="restaurar")payload={publicado:false,arquivado:false};else return;
     var r=await sb.from("console_scripts").update(payload).eq("id",id).select("id");
     if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error("permission denied");
-    await loadScripts();showToast(action==="publicar"?"Script publicado para a equipe":action==="retirar"?"Script retirado da biblioteca":action==="arquivar"?"Script arquivado":"Script restaurado como rascunho");
+    await loadScripts(true);showToast(action==="publicar"?"Script publicado para a equipe":action==="retirar"?"Script retirado da biblioteca":action==="arquivar"?"Script arquivado":"Script restaurado como rascunho");
   }
   function handleScriptAction(e){
     var b=e.target.closest("[data-script-action]");if(!b)return;
@@ -3221,6 +3295,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   /* ---------- Events ---------- */
   function wire(){
+    window.addEventListener("resize",scheduleTabIndicator,{passive:true});
+    if(window.ResizeObserver){
+      tabIndicatorObserver=new window.ResizeObserver(scheduleTabIndicator);
+      var tabsContainer=document.querySelector(".tabs");
+      if(tabsContainer)tabIndicatorObserver.observe(tabsContainer);
+      document.querySelectorAll(".tabs .tab").forEach(function(tab){tabIndicatorObserver.observe(tab);});
+    }
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(scheduleTabIndicator).catch(function(){});
     $("holiday-toggle").addEventListener("click",function(){
       setHolidayTheme(!holidayEnabled,true);
       showToast(holidayEnabled?"Tema de Natal ativado":"Tema de Natal desativado");
