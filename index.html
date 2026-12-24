@@ -3111,11 +3111,25 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       setError("scripts-error",friendlyError(err,"Não foi possível salvar o script."));
     }finally{busy(button,false);}
   }
-  async function syncScriptDistribution(id){
-    var result=await sb.functions.invoke("tampermonkey-script",{body:{action:"sync-one",id:id}});
-    if(result.error)throw result.error;
-    if(!result.data||!result.data.ok)throw new Error("Não foi possível sincronizar o arquivo de instalação.");
+  async function invokeScriptDistribution(payload){
+    var result=await sb.functions.invoke("tampermonkey-script",{body:payload});
+    if(result.error){
+      var message=result.error.message||"Não foi possível concluir a distribuição do script.";
+      try{
+        var response=result.error.context;
+        if(response&&typeof response.clone==="function"){
+          var details=await response.clone().json();
+          if(details&&typeof details.error==="string")message=details.error;
+        }
+      }catch(e){}
+      throw new Error(message);
+    }
+    if(!result.data||!result.data.ok)throw new Error("Não foi possível concluir a distribuição do script.");
     return result.data;
+  }
+
+  async function syncScriptDistribution(id){
+    return invokeScriptDistribution({action:"sync-one",id:id});
   }
 
   async function installScript(item,button){
@@ -3125,9 +3139,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if(!installWindow){showToast("Permita pop-ups deste site para abrir o instalador do Tampermonkey.");return;}
     busy(button,true,"Preparando instalação…");
     try{
-      var result=await sb.functions.invoke("tampermonkey-script",{body:{action:"install-link",id:item.id}});
-      if(result.error)throw result.error;
-      var installUrl=result.data&&result.data.url;
+      var result=await invokeScriptDistribution({action:"install-link",id:item.id});
+      var installUrl=result&&result.url;
       if(typeof installUrl!=="string"||!installUrl)throw new Error("Não foi possível gerar o endereço de instalação.");
       installWindow.opener=null;
       installWindow.location.replace(installUrl);
