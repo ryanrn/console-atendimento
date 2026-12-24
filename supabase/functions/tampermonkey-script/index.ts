@@ -185,10 +185,10 @@ async function syncPublishedScript(id: string) {
   await ensurePublicBucket();
   const { error: uploadError } = await admin.storage.from(PUBLIC_BUCKET).upload(
     path,
-    new Blob([bytes], { type: "text/plain; charset=utf-8" }),
+    new Blob([bytes], { type: "text/plain" }),
     {
       cacheControl: "0",
-      contentType: "text/plain; charset=utf-8",
+      contentType: "text/plain",
       upsert: true,
     },
   );
